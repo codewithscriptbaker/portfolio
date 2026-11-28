@@ -14,9 +14,9 @@ export default function HomeProjects() {
           <h2 className="text-xl font-semibold text-accent sm:text-3xl">
             Work
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300 sm:text-base">
-            Selected case studies in offline translation, document intelligence,
-            and local speech analysis
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-base">
+            Selected case studies — Transapp for offline media workflows, Helix
+            for chat, RAG, projects, and MCP skills
           </p>
         </ScrollReveal>
 

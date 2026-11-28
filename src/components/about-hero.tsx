@@ -47,7 +47,7 @@ export default function AboutHero() {
               <Link href="/#work" className="underline underline-offset-4">
                 <span className="text-accent">work</span>
               </Link>{" "}
-              — Transapp, StrataMind, and AI Audio Analyst — built with Django,
+              — Transapp, Helix, and AI Audio Analyst — built with Django,
               FastAPI, Whisper, NLLB, and RAG for real production use.
             </p>
           </FadeUp>

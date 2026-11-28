@@ -6,12 +6,20 @@ export type ProjectCaseStudy = {
   result: string;
 };
 
+export type ProjectFeature = {
+  title: string;
+  description: string;
+  /** Screenshot index in imageUrl to jump to when selected */
+  imageIndex?: number;
+};
+
 export type PortfolioProject = {
   name: string;
   favicon: string;
   imageUrl: string[];
   imageAlt: string;
   description: string;
+  features?: ProjectFeature[];
   sourceCodeHref: string;
   liveWebsiteHref?: string;
   caseStudy?: ProjectCaseStudy;
@@ -21,37 +29,120 @@ export const PROJECTS_CARD: PortfolioProject[] = [
   {
     name: "Transapp",
     favicon: "/favicon.svg",
-    imageUrl: ["/images/projects/covers/transapp.svg"],
+    imageUrl: [
+      "/images/projects/transapp/01-home.png",
+      "/images/projects/transapp/02-translate-progress.png",
+      "/images/projects/transapp/03-translate-result.png",
+      "/images/projects/transapp/04-transcribe.png",
+      "/images/projects/transapp/05-history.png",
+    ],
     imageAlt:
-      "Transapp UI mockup showing offline translation and transcription workspace",
+      "Transapp product screens: home, live translate progress, results, transcription, and history",
     description:
-      "Offline translation, transcription, and briefing platform for air-gapped environments.",
+      "Offline-first translation, transcription, and briefing platform for air-gapped teams — with live job control and full history.",
+    features: [
+      {
+        title: "Translate",
+        description:
+          "Translate text and documents (DOCX, PDF, and more) with auto language detection, editable results, and approve / review workflow.",
+        imageIndex: 2,
+      },
+      {
+        title: "Realtime progress monitor",
+        description:
+          "Watch background jobs live — queued → running with block-level progress (e.g. translating block 22/35) without blocking the UI.",
+        imageIndex: 1,
+      },
+      {
+        title: "Cancel on runtime",
+        description:
+          "Stop a running Celery job mid-process from the Active job panel — no worker restart required. Same control for translate and transcribe.",
+        imageIndex: 1,
+      },
+      {
+        title: "Transcription",
+        description:
+          "Upload or record audio/video, get timestamped transcripts with playback, notes, summary, and optional translate-after-transcribe.",
+        imageIndex: 3,
+      },
+      {
+        title: "History management",
+        description:
+          "Searchable job history with project filters, DONE / FAILED status, favorites, download, retry, and review tracking in one place.",
+        imageIndex: 4,
+      },
+    ],
     sourceCodeHref: siteMetadata.github,
     caseStudy: {
       problem:
-        "Teams needed multilingual media processing without sending sensitive files to cloud APIs.",
+        "Teams needed secure multilingual document and media workflows without cloud APIs — plus visibility and control over long-running jobs.",
       approach:
-        "Built an air-gapped pipeline with NLLB, Whisper, and Tesseract OCR, plus encrypted history and one-pager exports.",
+        "Next.js + FastAPI with local NLLB / Whisper. Long work runs on Celery with live status, progress messages, and cancel-on-runtime. The same job model powers translation and transcription, with encrypted searchable history.",
       result:
-        "Shipped production translation/transcription workflows that run fully offline across multiple media types.",
+        "Operators translate documents, transcribe media, monitor progress, cancel mid-run, approve outputs, and manage past jobs from one workspace — fit for air-gapped and on-prem use.",
     },
   },
   {
-    name: "StrataMind",
+    name: "Helix",
     favicon: "/favicon.svg",
-    imageUrl: ["/images/projects/covers/stratamind.svg"],
+    imageUrl: [
+      "/images/projects/helix/01-home.png",
+      "/images/projects/helix/02-chat-generation.png",
+      "/images/projects/helix/03-project-rag.png",
+      "/images/projects/helix/04-notes.png",
+      "/images/projects/helix/05-mcp-tools.png",
+      "/images/projects/helix/06-settings.png",
+    ],
     imageAlt:
-      "StrataMind UI mockup showing document intelligence chat with citations",
+      "Helix intelligence workspace: chat, project RAG, notes, MCP tools, and settings",
     description:
-      "Self-hosted document intelligence (RAG) with hybrid retrieval, citations, and OCR.",
+      "Self-hosted intelligence workspace for AI chat, document RAG, projects, notes, and MCP document skills — with local or remote model routing.",
+    features: [
+      {
+        title: "AI chat workspace",
+        description:
+          "Session-based chat with prompt starters, Auto model routing, attachments, and # knowledge for grounded conversations.",
+        imageIndex: 0,
+      },
+      {
+        title: "Document RAG + citations",
+        description:
+          "Attach or project-scope documents, ask questions, and inspect SOURCES / retrieved excerpts so answers stay grounded in your files.",
+        imageIndex: 2,
+      },
+      {
+        title: "Projects",
+        description:
+          "Create a project with shared instructions and uploaded files — every chat in that project inherits the same context automatically.",
+        imageIndex: 2,
+      },
+      {
+        title: "Notes",
+        description:
+          "Save briefs and drafts from chat into Notes, then search, organize, and bring them back into conversations.",
+        imageIndex: 3,
+      },
+      {
+        title: "MCP document skills",
+        description:
+          "Enable MCP tool servers in chat for document generation skills (e.g. Word) — extensible to PDF, PPT, and other generators.",
+        imageIndex: 4,
+      },
+      {
+        title: "Local / remote models",
+        description:
+          "Rich settings to run offline via Ollama or connect OpenAI-compatible / cloud providers — switch without changing the product UX.",
+        imageIndex: 5,
+      },
+    ],
     sourceCodeHref: siteMetadata.github,
     caseStudy: {
       problem:
-        "Organizations needed trustworthy answers from private documents without leaking data to third-party LLM hosts.",
+        "Teams needed a private intelligence workspace — chat, document Q&A, project context, and document generation — without depending only on public cloud AI apps.",
       approach:
-        "Designed a FastAPI + LangGraph + Next.js stack with hybrid retrieval, OCR ingestion, and offline model caching via Ollama.",
+        "Built Helix as a self-hosted workspace: chat + project-scoped RAG, Notes, Studio, and MCP tool servers. Connections support Ollama (local) and OpenAI-compatible endpoints (remote), with Documents and RAG settings for ingest and retrieval.",
       result:
-        "Delivered cited document Q&A suitable for self-hosted and air-gapped deployments.",
+        "Operators chat with files, keep project instructions and knowledge together, save notes for reuse, generate documents via MCP skills, and choose local or remote models from one product.",
     },
   },
   {
