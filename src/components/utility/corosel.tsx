@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
 import { AnimatePresence, AnimationProps, motion, wrap } from "framer-motion";
 import { BiSolidLeftArrow } from "react-icons/bi";
@@ -36,7 +36,7 @@ export type CoroselProps = {
   images: string[];
   alt?: string;
   activeIndex?: number;
-  onIndexChange?: (..._args: [number]) => void;
+  onIndexChange?: Dispatch<SetStateAction<number>>;
 };
 
 export default function Corosel({
