@@ -146,21 +146,60 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     },
   },
   {
-    name: "AI Audio Analyst",
+    name: "MediaPort",
     favicon: "/favicon.svg",
-    imageUrl: ["/images/projects/covers/audio-analyst.svg"],
+    imageUrl: [
+      "/images/projects/mediaport/01-preview-quality.png",
+      "/images/projects/mediaport/02-download-progress.png",
+      "/images/projects/mediaport/03-download-ready.png",
+      "/images/projects/mediaport/04-edit-trim.png",
+      "/images/projects/mediaport/05-trim-result.png",
+    ],
     imageAlt:
-      "AI Audio Analyst UI mockup showing waveform transcription and export options",
+      "MediaPort screens: preview and quality select, download progress, ready download, video trim editor, and trim result",
     description:
-      "Local speech-to-text and structured analysis with summaries and speaker labeling.",
+      "Multi-platform media downloader for YouTube, TikTok, Instagram, and Facebook — preview first, choose quality, then download or trim in-browser.",
+    features: [
+      {
+        title: "Link preview + quality select",
+        description:
+          "Paste a link, auto-detect the platform, preview title/thumbnail, then pick resolution or audio-only before downloading.",
+        imageIndex: 0,
+      },
+      {
+        title: "Live progress + cancel",
+        description:
+          "Background Celery jobs show live download progress with cancel-on-runtime — no blocked UI while media is fetching.",
+        imageIndex: 1,
+      },
+      {
+        title: "Download + recent history",
+        description:
+          "Get a signed temporary MP4 link, refresh when needed, and keep finished jobs in Recent / SAVED for quick reuse.",
+        imageIndex: 2,
+      },
+      {
+        title: "In-browser video trim",
+        description:
+          "Open Edit video to drag waveform handles, preview the keep range, and apply trim without leaving the app.",
+        imageIndex: 3,
+      },
+      {
+        title: "Undo / restore original",
+        description:
+          "Download trimmed or original, undo the last edit, or restore the full file — edits are non-destructive by default.",
+        imageIndex: 4,
+      },
+    ],
     sourceCodeHref: siteMetadata.github,
     caseStudy: {
       problem:
-        "Audio review required transcription and structured insights without uploading recordings to the cloud.",
+        "Users needed a clean way to save social media from multiple platforms with clear quality control — plus light editing — without opaque desktop tools.",
       approach:
-        "Combined Faster-Whisper and Ollama for local-only transcription, summaries, and export to TXT/SRT/JSON.",
+        "Built MediaPort with Next.js + FastAPI + Celery/Redis + yt-dlp: preview before download, quality/audio selection, live job status with cancel, signed temp files, and ffmpeg-backed trim/undo in the browser.",
       result:
-        "Enabled private audio analysis workflows with portable exports for reporting and review.",
+        "Operators paste a link, preview, choose quality, download with progress visibility, then trim and keep both trimmed and original exports with expiry-safe links.",
     },
   },
 ];
+

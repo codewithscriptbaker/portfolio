@@ -15,8 +15,8 @@ export default function HomeProjects() {
             Work
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-base">
-            Selected case studies — Transapp for offline media workflows, Helix
-            for chat, RAG, projects, and MCP skills
+            Selected case studies — Transapp, Helix, and MediaPort for download,
+            preview, and in-browser trim workflows
           </p>
         </ScrollReveal>
 
