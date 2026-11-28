@@ -36,7 +36,7 @@ export type CoroselProps = {
   images: string[];
   alt?: string;
   activeIndex?: number;
-  onIndexChange?: (index: number) => void;
+  onIndexChange?: (_index: number) => void;
 };
 
 export default function Corosel({
