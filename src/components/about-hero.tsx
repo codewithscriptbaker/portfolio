@@ -47,8 +47,8 @@ export default function AboutHero() {
               <Link href="/#work" className="underline underline-offset-4">
                 <span className="text-accent">work</span>
               </Link>{" "}
-              — Transapp, Helix, and MediaPort — built with Django,
-              FastAPI, Whisper, NLLB, and RAG for real production use.
+              — Transapp, Helix, and MediaPort — built with Django, FastAPI,
+              Whisper, NLLB, and RAG for real production use.
             </p>
           </FadeUp>
           <FadeRight

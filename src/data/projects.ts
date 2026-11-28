@@ -202,4 +202,3 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     },
   },
 ];
-
