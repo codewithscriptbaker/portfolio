@@ -18,7 +18,7 @@ export default function AboutHero() {
               width={100}
               height={100}
               className="h-auto w-full px-0 xl:px-16"
-              alt="hero image"
+              alt="CleanCraft"
               lightColor="#F5EBE4"
               darkColor="#4A2415"
               unoptimized
@@ -30,45 +30,37 @@ export default function AboutHero() {
         <AnimatePresence>
           <FadeUp key="title-greeting" duration={0.6}>
             <h1 className="text-6xl font-bold text-accent sm:text-7xl md:text-6xl lg:text-5xl xl:text-7xl">
-              Hi, I&apos;m Muhammad Sawaiz
+              CleanCraft
             </h1>
           </FadeUp>
           <FadeUp key="description-1" duration={0.6} delay={0.2}>
             <p className="mt-8 text-base font-medium text-zinc-900 dark:text-zinc-300 sm:text-lg md:text-lg">
-              I&apos;m an AI Engineer and full-stack Python developer focused on
-              ML, NLP, and generative AI. I build end-to-end pipelines for
-              translation, transcription, document intelligence, and reporting —
-              with a strong emphasis on air-gapped and production-ready systems.
+              CleanCraft is an AI engineering studio focused on ML, NLP, and
+              generative AI. We build end-to-end pipelines for translation,
+              transcription, document intelligence, and reporting — with a
+              strong emphasis on air-gapped and production-ready systems.
             </p>
           </FadeUp>
           <FadeUp key="description-2" duration={0.6} delay={0.4}>
             <p className="mt-8 text-base font-medium text-zinc-900 dark:text-zinc-300 sm:text-lg md:text-lg">
-              Explore my{" "}
-              <Link href="/projects" className="underline underline-offset-4">
-                <span className="text-accent">projects</span>
+              Explore our{" "}
+              <Link href="/#work" className="underline underline-offset-4">
+                <span className="text-accent">work</span>
               </Link>{" "}
               — Transapp, StrataMind, and AI Audio Analyst — built with Django,
-              FastAPI, Whisper, NLLB, RAG, and Next.js.
+              FastAPI, Whisper, NLLB, and RAG for real production use.
             </p>
           </FadeUp>
           <FadeRight
             key="hero-location"
             duration={0.6}
             delay={0.8}
-            className="mr-0 mt-8 flex items-center justify-center gap-4 lg:mr-8 lg:justify-end"
+            className="mr-0 mt-8 flex items-center justify-center gap-4 lg:mr-8 lg:justify-start"
           >
-            {/* <div className="relative flex w-12 gap-4 overflow-hidden rounded-md">
-              <Image
-                className="-z-10 h-full w-full bg-cover bg-no-repeat"
-                alt="Indian flag"
-                src="https://flagcdn.com/in.svg"
-                width={15}
-                height={15}
-              />
-            </div>
+            <div className="relative flex w-12 gap-4 overflow-hidden rounded-md" />
             <span className="text-lg font-medium text-foreground">
-              Mumbai, India
-            </span> */}
+              Production AI · Offline &amp; secure deployments
+            </span>
           </FadeRight>
         </AnimatePresence>
       </div>

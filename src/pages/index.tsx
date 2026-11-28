@@ -5,11 +5,11 @@ import { NextSeo } from "next-seo";
 
 import LandingHero from "@/components/landing-hero";
 import HomeAbout from "@/components/home-about";
+import HomeServices from "@/components/home-services";
 import SkillsShowcase from "@/components/skills/skills-showcase";
 import HomeProjects from "@/components/home-projects";
 import HomeTestimonials from "@/components/home-testimonials";
-import ExperienceShowcaseList from "@/components/experience/experience-showcase-list";
-import { EDUCATION, EXPERIENCE } from "@/data/experience";
+import HomeTeam from "@/components/home-team";
 import { SKILLS_DATA } from "@/data/skills";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { scrollToSection } from "@/hooks/useActiveSection";
@@ -25,17 +25,17 @@ export default function Home() {
   return (
     <>
       <NextSeo
-        title={`${siteMetadata.author} | ${siteMetadata.description}`}
-        description={`Portfolio of ${siteMetadata.author}, an AI Engineer specializing in machine learning, NLP, document intelligence, and production-ready air-gapped AI systems.`}
+        title={`${siteMetadata.companyName} | ${siteMetadata.tagline}`}
+        description={siteMetadata.description}
         canonical={siteMetadata.siteUrl}
         openGraph={{
           url: siteMetadata.siteUrl,
-          title: `${siteMetadata.author} - ${siteMetadata.description}`,
-          description: `AI Engineer portfolio featuring RAG systems, multilingual translation, speech transcription, and offline AI deployments by ${siteMetadata.author}.`,
+          title: `${siteMetadata.companyName} — ${siteMetadata.tagline}`,
+          description: siteMetadata.description,
           images: [
             {
               url: `${siteMetadata.siteUrl}${siteMetadata.twitterImage}`,
-              alt: `${siteMetadata.author} - Portfolio Image`,
+              alt: `${siteMetadata.companyName} — production AI systems`,
             },
           ],
           siteName: siteMetadata.siteName,
@@ -48,7 +48,7 @@ export default function Home() {
           {
             property: "keywords",
             content:
-              "AI Engineer, Machine Learning, NLP, RAG, Document Intelligence, Whisper, NLLB, FastAPI, Django, Python, Next.js, Portfolio",
+              "CleanCraft, AI Engineering, Machine Learning, NLP, RAG, Document Intelligence, Whisper, NLLB, FastAPI, Django, Python, Next.js, Air-gapped AI",
           },
         ]}
       />
@@ -62,15 +62,11 @@ export default function Home() {
       </Head>
       <LandingHero />
       <HomeAbout />
+      <HomeServices />
       <SkillsShowcase skills={SKILLS_DATA} />
       <HomeProjects />
       <HomeTestimonials />
-      <ExperienceShowcaseList
-        id="experience"
-        title="Experience"
-        details={EXPERIENCE}
-      />
-      <ExperienceShowcaseList title="Education" details={EDUCATION} />
+      <HomeTeam />
     </>
   );
 }

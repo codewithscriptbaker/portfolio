@@ -8,11 +8,10 @@ import ScrollReveal, {
   staggerContainer,
 } from "@/animation/scroll-reveal";
 import Button from "@/components/ui/button";
-import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { scrollToSection } from "@/hooks/useActiveSection";
 
 const HIGHLIGHTS = [
-  { value: "3+", label: "AI products led" },
+  { value: "3+", label: "AI products delivered" },
   { value: "4+", label: "Years shipping AI systems" },
   { value: "95%+", label: "RAG retrieval accuracy" },
   { value: "25–40%", label: "LLM metric gains" },
@@ -24,60 +23,58 @@ export default function HomeAbout() {
     scrollToSection("#contact");
   };
 
+  const handleServicesClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    scrollToSection("#services");
+  };
+
   return (
     <section
       id="about"
-      className="relative isolate z-10 scroll-mt-24 border-t border-border/60 bg-background px-6 py-8 sm:px-14 sm:py-10 md:px-20 md:py-14"
+      className="relative isolate z-10 scroll-mt-28 border-t border-border/60 bg-background px-6 py-16 sm:px-14 sm:py-20 md:px-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>
           <h2 className="text-xl font-semibold text-accent sm:text-3xl">
             About
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300 sm:text-base">
-            AI Engineer focused on offline-ready, production ML systems
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-base">
+            CleanCraft builds offline-ready, production ML systems
           </p>
         </ScrollReveal>
 
-        <div className="mt-5 grid gap-6 sm:mt-6 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+        <div className="mt-8 grid gap-8 sm:mt-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
           <ScrollReveal delay={0.08}>
             <div className="space-y-5 text-base font-medium leading-relaxed text-zinc-800 dark:text-zinc-200 sm:text-lg">
               <p>
-                I&apos;m Muhammad Sawaiz — an AI Engineer and full-stack Python
-                developer specializing in machine learning, NLP, and generative
-                AI. I design and ship end-to-end pipelines with Django, FastAPI,
-                Whisper, NLLB, and RAG for real production use.
+                CleanCraft is an AI engineering studio specializing in machine
+                learning, NLP, and generative AI. We design and ship end-to-end
+                pipelines with Django, FastAPI, Whisper, NLLB, and RAG for real
+                production use.
               </p>
               <p>
-                My niche is air-gapped and self-hosted AI: translation,
+                Our niche is air-gapped and self-hosted AI: translation,
                 transcription, document intelligence, and structured reporting
                 that run reliably without depending on public cloud APIs.
               </p>
-              <p>Languages: English · Urdu · Punjabi</p>
+              <p>
+                We partner with teams that need secure, deployable AI — not
+                demos — across English, Urdu, and Punjabi language workflows.
+              </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button
                   variant="primary"
                   href="/#contact"
                   onClick={handleContactClick}
                 >
-                  Contact me
+                  Contact us
                 </Button>
                 <Button
                   variant="secondary"
-                  href={siteMetadata.github}
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/#services"
+                  onClick={handleServicesClick}
                 >
-                  GitHub
-                </Button>
-                <Button
-                  variant="tertiary"
-                  href={siteMetadata.resume}
-                  download
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Resume
+                  Explore services
                 </Button>
               </div>
             </div>

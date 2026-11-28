@@ -16,7 +16,7 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <>
       <DefaultSeo
-        defaultTitle={`${siteMetadata.author} | ${siteMetadata.description}`}
+        defaultTitle={`${siteMetadata.companyName} | ${siteMetadata.tagline}`}
         description={siteMetadata.description}
         openGraph={{
           type: "website",
@@ -26,14 +26,14 @@ export default function App({ Component, pageProps }: AppProps) {
           images: [
             {
               url: `${siteMetadata.siteUrl}${siteMetadata.twitterImage}`,
-              alt: `${siteMetadata.author} - Portfolio`,
+              alt: `${siteMetadata.companyName} — production AI systems`,
             },
           ],
         }}
         additionalLinkTags={[
           {
             rel: "icon",
-            href: "/favicon.svg?v=4",
+            href: "/favicon.svg?v=5",
             type: "image/svg+xml",
           },
         ]}

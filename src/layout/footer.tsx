@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="relative isolate z-10 flex w-full scroll-mt-24 flex-col items-center gap-6 border-t border-border/60 bg-background px-6 py-6 sm:gap-8 sm:px-14 sm:py-8 md:px-20"
+      className="relative isolate z-10 flex w-full scroll-mt-28 flex-col items-center gap-8 border-t border-border/60 bg-background px-6 py-14 sm:gap-10 sm:px-14 sm:py-16 md:px-20 md:py-20"
     >
       <ScrollReveal className="w-full max-w-7xl">
         <div className="mx-auto flex w-full flex-col items-center gap-5 rounded-2xl bg-accent p-6 text-background sm:gap-6 sm:p-8 md:gap-8 md:p-10 lg:p-12">
@@ -16,8 +16,8 @@ export default function Footer() {
               Contact
             </span>
             <p className="mx-auto mt-4 max-w-xl text-sm text-background sm:text-base">
-              Open to AI engineering roles, freelance work, and collaborations
-              on offline / RAG / NLP systems.
+              Tell us about your AI product, offline deployment, or NLP
+              challenge — CleanCraft is ready to help.
             </p>
           </div>
           <p className="text-center text-lg font-semibold sm:text-2xl lg:text-3xl">
@@ -28,7 +28,9 @@ export default function Footer() {
       </ScrollReveal>
 
       <div className="flex w-full flex-col items-center justify-between gap-8 text-center md:flex-row md:justify-between lg:mx-auto lg:max-w-7xl">
-        <span className="text-foreground">©2026 Muhammad Sawaiz</span>
+        <span className="text-foreground">
+          ©2026 {siteMetadata.companyName} · Production AI systems
+        </span>
         <div className="flex gap-8">
           <a
             href={siteMetadata.github}

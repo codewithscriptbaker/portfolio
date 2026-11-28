@@ -30,17 +30,17 @@ export default function SkillsShowcase({ skills }: SkillsShowcaseProps) {
 
   return (
     <section
-      id="skills"
-      className="relative isolate z-10 scroll-mt-24 overflow-x-clip border-t border-border/60 bg-background px-6 py-8 sm:px-14 sm:py-10 md:px-20 md:py-14"
+      id="capabilities"
+      className="relative isolate z-10 scroll-mt-28 overflow-x-clip border-t border-border/60 bg-background px-6 py-16 sm:px-14 sm:py-20 md:px-20 md:py-24"
     >
       <div className="relative mx-auto max-w-7xl">
         <ScrollReveal>
           <h2 className="text-xl font-semibold text-accent sm:text-3xl">
-            Skills
+            Capabilities
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300 sm:text-base">
-            Core focus on AI/ML systems and Python backends — supporting tools
-            available on request
+            CleanCraft&apos;s core stack for AI/ML systems and Python backends —
+            supporting infrastructure available on request
           </p>
         </ScrollReveal>
 
@@ -49,7 +49,7 @@ export default function SkillsShowcase({ skills }: SkillsShowcaseProps) {
           return (
             <motion.div
               key={section.sectionName}
-              className="mt-6 sm:mt-8"
+              className="mt-8 sm:mt-10"
               initial="hidden"
               whileInView="visible"
               viewport={scrollViewport}
@@ -85,7 +85,7 @@ export default function SkillsShowcase({ skills }: SkillsShowcaseProps) {
         })}
 
         {supporting.length > 0 && (
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-8 sm:mt-10">
             <Button
               variant="secondary"
               onClick={() => setShowSupporting((v) => !v)}

@@ -6,21 +6,21 @@ import { siteMetadata } from "@/data/siteMetaData.mjs";
 export default function HomeProjects() {
   return (
     <section
-      id="projects"
-      className="relative isolate z-10 scroll-mt-24 border-t border-border/60 bg-background px-6 py-8 sm:px-14 sm:py-10 md:px-20 md:py-14"
+      id="work"
+      className="relative isolate z-10 scroll-mt-28 border-t border-border/60 bg-background px-6 py-16 sm:px-14 sm:py-20 md:px-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>
           <h2 className="text-xl font-semibold text-accent sm:text-3xl">
-            Projects
+            Work
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300 sm:text-base">
-            Selected systems in offline translation, document intelligence, and
-            local speech analysis
+            Selected case studies in offline translation, document intelligence,
+            and local speech analysis
           </p>
         </ScrollReveal>
 
-        <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:mt-6 sm:gap-y-6 md:gap-y-8 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:mt-10 sm:gap-y-8 md:gap-y-10 lg:grid-cols-2">
           {PROJECTS_CARD.map((card, index) => (
             <ProjectCard
               key={card.name}
@@ -32,7 +32,7 @@ export default function HomeProjects() {
 
         <ScrollReveal className="mt-8 sm:mt-10" delay={0.05}>
           <p className="text-center text-base text-foreground md:text-lg">
-            More work on{" "}
+            More engineering work on{" "}
             <a
               href={`${siteMetadata.github}?tab=repositories`}
               target="_blank"

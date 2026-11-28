@@ -4,8 +4,8 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/favicon.svg?v=4" />
+        <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/favicon.svg?v=5" />
         <meta name="theme-color" content="#B44E22" />
       </Head>
       <body className="bg-background text-zinc-950 antialiased selection:bg-accent selection:text-background">

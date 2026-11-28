@@ -2,15 +2,12 @@ import { useMemo, useState, type MouseEvent } from "react";
 import Link from "next/link";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { FiDownload } from "react-icons/fi";
 
 import MenuLogo from "@/components/utility/menu-button";
 import ThemeSwitch from "@/components/utility/theme-switch";
 import AnimatedLogo from "@/animation/animated-logo";
 import MobileMenu from "@/components/utility/mobile-menu";
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { classNames } from "@/utility/classNames";
-import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { scrollToSection, useActiveSection } from "@/hooks/useActiveSection";
 
 export type NavbarRoute = {
@@ -45,43 +42,48 @@ export default function Navbar(props: NavbarProps) {
     scrollToSection(href);
   };
 
+  const primaryRoutes = props.routes.filter(
+    (route) => route.href !== "#home" && route.href !== "#contact",
+  );
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/95 shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex h-16 items-center justify-between gap-3 px-6 sm:h-[4.25rem] sm:px-14 md:px-20 lg:max-w-7xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-6 sm:h-[5rem] sm:px-10 md:px-14 lg:px-16">
         <Link
           href="/#home"
           onClick={(event) => handleNavClick(event, "#home")}
-          className="flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          aria-label="Return to home"
+          className="flex shrink-0 items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          aria-label="CleanCraft home"
         >
-          <div className="relative h-11 w-11 sm:h-12 sm:w-12">
+          <div className="relative h-10 w-10 sm:h-11 sm:w-11">
             <AnimatedLogo />
           </div>
+          <span className="text-xl font-semibold tracking-[-0.03em] text-foreground">
+            CleanCraft
+          </span>
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full border border-accent/25 bg-muted px-2 py-1.5 shadow-md dark:border-accent/40 dark:bg-zinc-900 md:flex"
-        >
-          <ul className="flex items-center gap-0.5 text-sm font-medium">
-            {props.routes.map((_link, index) => {
+        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
+          <ul className="flex items-center gap-1">
+            {primaryRoutes.map((_link) => {
               const isActive = activeId === _link.href.replace(/^#/, "");
               return (
-                <li key={index}>
+                <li key={_link.href}>
                   <a
                     href={_link.href}
                     onClick={(event) => handleNavClick(event, _link.href)}
                     className={classNames(
                       isActive
-                        ? "font-semibold text-background"
-                        : "text-foreground hover:bg-accent/10 hover:text-accent",
-                      "relative inline-flex rounded-full px-3 py-2 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:px-3.5",
+                        ? "text-accent"
+                        : "text-zinc-600 hover:text-foreground dark:text-zinc-300 dark:hover:text-foreground",
+                      "relative inline-flex px-3.5 py-2 text-[0.95rem] font-medium tracking-[-0.01em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     )}
                   >
+                    {_link.title}
                     {isActive && (
                       <motion.span
-                        layoutId="tab-pill"
-                        className="absolute inset-0 z-0 rounded-full bg-accent"
+                        layoutId="nav-underline"
+                        className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-accent"
                         transition={{
                           type: "spring",
                           stiffness: 380,
@@ -89,47 +91,29 @@ export default function Navbar(props: NavbarProps) {
                         }}
                       />
                     )}
-                    <span className="relative z-10">{_link.title}</span>
                   </a>
                 </li>
               );
             })}
           </ul>
-          <div className="mx-1 h-5 w-px bg-border dark:bg-accent/30" />
-          <a
-            href={siteMetadata.resume}
-            download
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Download resume"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-accent transition-colors hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            title="Download resume"
-          >
-            <FiDownload className="h-4 w-4" />
-          </a>
-          <a
-            href={siteMetadata.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn profile"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-accent transition-colors hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <LinkedinIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={siteMetadata.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub profile"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-accent transition-colors hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <GithubIcon className="h-4 w-4" />
-          </a>
-          <ThemeSwitch />
+
+          <div className="ml-4 flex items-center gap-3">
+            <ThemeSwitch />
+            <a
+              href="#contact"
+              onClick={(event) => handleNavClick(event, "#contact")}
+              className="inline-flex items-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Contact
+            </a>
+          </div>
         </nav>
 
         <AnimatePresence>
-          <MenuLogo open={isModalOpen} toggle={toggleModal} />
+          <div className="flex items-center gap-2 xl:hidden">
+            <ThemeSwitch />
+            <MenuLogo open={isModalOpen} toggle={toggleModal} />
+          </div>
         </AnimatePresence>
       </div>
 

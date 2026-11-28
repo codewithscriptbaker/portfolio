@@ -7,10 +7,9 @@ export default function AnimatedLogo() {
         viewBox="0 0 64 64"
         xmlns="http://www.w3.org/2000/svg"
         className="h-full w-full text-accent"
-        aria-label="Muhammad Sawaiz logo"
+        aria-label="CleanCraft logo"
         fill="none"
       >
-        {/* Thin ring — outline only */}
         <motion.circle
           cx="32"
           cy="32"
@@ -22,9 +21,9 @@ export default function AnimatedLogo() {
           transition={{ duration: 1, ease: "easeInOut" }}
         />
 
-        {/* M — line monogram */}
+        {/* C — left */}
         <motion.path
-          d="M16 44 V22 L24 36 L32 22 V44"
+          d="M42 20 H28 C22 20 18 24 18 30 C18 36 22 40 28 40 H36"
           stroke="currentColor"
           strokeWidth="3"
           strokeLinecap="round"
@@ -34,9 +33,9 @@ export default function AnimatedLogo() {
           transition={{ duration: 1.2, ease: "easeInOut", delay: 0.15 }}
         />
 
-        {/* S — line monogram */}
+        {/* C — right / interlocking */}
         <motion.path
-          d="M48 26 C48 22 44 20 40 20 C35 20 32 23 32 26 C32 30 36 31 42 33 C47 35 50 37 50 42 C50 47 45 50 39 50 C33 50 29 47 28 43"
+          d="M22 44 H36 C42 44 46 40 46 34 C46 28 42 24 36 24 H28"
           stroke="currentColor"
           strokeWidth="3"
           strokeLinecap="round"

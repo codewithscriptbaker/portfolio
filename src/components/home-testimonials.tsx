@@ -9,7 +9,7 @@ export default function HomeTestimonials() {
   return (
     <section
       id="testimonials"
-      className="relative isolate z-10 scroll-mt-24 border-t border-border/60 bg-background px-6 py-8 sm:px-14 sm:py-10 md:px-20 md:py-14"
+      className="relative isolate z-10 scroll-mt-28 border-t border-border/60 bg-background px-6 py-16 sm:px-14 sm:py-20 md:px-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>
@@ -17,7 +17,7 @@ export default function HomeTestimonials() {
             Testimonials
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300 sm:text-base">
-            Feedback from collaborators and clients
+            What clients and partners say about working with CleanCraft
           </p>
         </ScrollReveal>
 
