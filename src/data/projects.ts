@@ -27,6 +27,69 @@ export type PortfolioProject = {
 
 export const PROJECTS_CARD: PortfolioProject[] = [
   {
+    name: "Management Platform",
+    favicon: "/favicon.svg",
+    imageUrl: [
+      "/images/projects/mngment/01-platform-orgs.png",
+      "/images/projects/mngment/02-module-catalog.png",
+      "/images/projects/mngment/03-org-modules.png",
+      "/images/projects/mngment/04-school-dashboard.png",
+      "/images/projects/mngment/05-fees.png",
+      "/images/projects/mngment/06-exams.png",
+    ],
+    imageAlt:
+      "Management Platform screens: tenant organisations, module catalog, per-org module switches, school dashboard, fees, and exams",
+    description:
+      "Multi-industry operations SaaS — provision tenants from industry templates, switch modules per organisation, and run people, billing, academics, and more from one product.",
+    features: [
+      {
+        title: "Platform console",
+        description:
+          "Superadmin view of all tenants — provision organisations, search by name/city/template, and track active orgs against 78 industry templates.",
+        imageIndex: 0,
+      },
+      {
+        title: "Module catalog",
+        description:
+          "24 shared product modules (people, billing, stock, dining, memberships, appointments, portal, …) mapped to the industry templates that include them.",
+        imageIndex: 1,
+      },
+      {
+        title: "Per-tenant module switches",
+        description:
+          "Toggle product areas On/Off for each organisation, manage members/roles, deactivate tenants, and save a config as a reusable package.",
+        imageIndex: 2,
+      },
+      {
+        title: "Industry ops dashboard",
+        description:
+          "Tenant UI adapts to the template — school dashboard shows students, attendance, fees due, collections, accounts, and quick actions with role-based nav.",
+        imageIndex: 3,
+      },
+      {
+        title: "Fees & collections",
+        description:
+          "Generate fee vouchers, track paid / partial / unpaid, collect payments, and surface defaulters — labels adapt per industry (fees, bills, invoices).",
+        imageIndex: 4,
+      },
+      {
+        title: "Academics & results",
+        description:
+          "Create exams with papers, enter marks, publish results, and print report cards — one of the vertical modules powered by the same shared engine.",
+        imageIndex: 5,
+      },
+    ],
+    sourceCodeHref: siteMetadata.github,
+    caseStudy: {
+      problem:
+        "Every vertical wants its own management software — schools, clinics, cafés, gyms — but building separate apps for each industry does not scale.",
+      approach:
+        "Built one multi-tenant platform: Django + Django Ninja shared modules, JSON industry templates, Next.js tenant UI, and a Superadmin console for provisioning, packages, and per-org module switches.",
+      result:
+        "Operators provision a school or café from a template, enable only the modules that tenant needs, and run day-to-day workflows — people, fees, exams, stock, dining — with roles, portal access, and notifications from a single product.",
+    },
+  },
+  {
     name: "Transapp",
     favicon: "/favicon.svg",
     imageUrl: [
