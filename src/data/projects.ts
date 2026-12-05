@@ -27,6 +27,68 @@ export type PortfolioProject = {
 
 export const PROJECTS_CARD: PortfolioProject[] = [
   {
+    name: "SheetMind",
+    favicon: "/favicon.svg",
+    imageUrl: [
+      "/images/projects/sheetmind/01-home.png",
+      "/images/projects/sheetmind/02-chat-qa.png",
+      "/images/projects/sheetmind/03-evidence-answer.png",
+      "/images/projects/sheetmind/04-file-preview.png",
+      "/images/projects/sheetmind/05-api-settings.png",
+    ],
+    imageAlt:
+      "SheetMind screens: home capabilities, spreadsheet Q&A chat, SQL evidence answers, Excel file preview, and API settings",
+    description:
+      "Ask plain-language questions over CSV, TSV, and Excel — SQL-powered answers with evidence, multi-file sessions, preview, and chat export.",
+    features: [
+      {
+        title: "CSV & Excel Q&A",
+        description:
+          "Upload CSV, TSV, and Excel workbooks, then ask filters, totals, trends, and schema questions in plain language.",
+        imageIndex: 1,
+      },
+      {
+        title: "SQL-powered evidence",
+        description:
+          "Every answer can show how it was computed — inspect the SQL and result rows behind the response.",
+        imageIndex: 2,
+      },
+      {
+        title: "Multi-file sessions",
+        description:
+          "Create named sessions, attach several spreadsheets, add more later, and keep conversation context together.",
+        imageIndex: 0,
+      },
+      {
+        title: "Table preview",
+        description:
+          "Open uploaded Excel/CSV files in a paginated column-aware preview before or while you chat.",
+        imageIndex: 3,
+      },
+      {
+        title: "Export chat",
+        description:
+          "Download any session conversation as PDF or Word when you need to share results.",
+        imageIndex: 0,
+      },
+      {
+        title: "BYO LLM settings",
+        description:
+          "Point chat and embeddings at an OpenAI-compatible host — set base URL, model, key, and embedding model from the UI.",
+        imageIndex: 4,
+      },
+    ],
+    sourceCodeHref: siteMetadata.github,
+    caseStudy: {
+      problem:
+        "Teams need answers from spreadsheets without writing SQL or formulas — and they need to trust how those answers were produced.",
+      approach:
+        "Built SheetMind as Next.js + FastAPI: session-based CSV/TSV/Excel uploads, natural-language Q&A over SQL analysis, inspectable evidence, table preview, chat export, and OpenAI-compatible LLM settings.",
+      result:
+        "Operators upload Excel or CSV, ask in plain language, verify answers via SQL evidence, preview tables, and export the chat — with model routing controlled from settings.",
+    },
+  },
+  {
     name: "Management Platform",
     favicon: "/favicon.svg",
     imageUrl: [
