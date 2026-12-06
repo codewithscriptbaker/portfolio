@@ -8,11 +8,13 @@ export const sendMail = async function (
 ): Promise<{ status: number; message: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_EMAIL ?? "contact@cleancraft.dev";
+  // Requires cleancraft.dev to be verified in Resend (done).
   const from =
-    process.env.RESEND_FROM_EMAIL ?? "CleanCraft <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL ?? "CleanCraft <contact@cleancraft.dev>";
 
   if (!apiKey) {
-    return { status: 500, message: "Internal server error" };
+    console.error("[sendMail] RESEND_API_KEY is not set");
+    return { status: 500, message: "Email service is not configured" };
   }
 
   try {
@@ -26,11 +28,16 @@ export const sendMail = async function (
     });
 
     if (error) {
-      return { status: 500, message: "Failed to send mail" };
+      console.error("[sendMail] Resend error:", error);
+      return {
+        status: 500,
+        message: error.message || "Failed to send mail",
+      };
     }
 
     return { status: 200, message: "Mail send successfully" };
-  } catch {
+  } catch (err) {
+    console.error("[sendMail] Unexpected error:", err);
     return { status: 500, message: "Failed to send mail" };
   }
 };

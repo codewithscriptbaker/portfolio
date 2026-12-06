@@ -1,7 +1,8 @@
 import { useState } from "react";
+import Link from "next/link";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { FiChevronDown, FiExternalLink } from "react-icons/fi";
+import { FiChevronDown, FiExternalLink, FiPlay } from "react-icons/fi";
 
 import { scrollViewport } from "@/animation/scroll-reveal";
 import type { PortfolioProject } from "@/data/projects";
@@ -188,12 +189,26 @@ export default function ProjectCard({
         )}
 
         <div className="mt-auto flex flex-wrap gap-2.5 pt-1.5">
+          {project.demoHref && (
+            <Link
+              href={project.demoHref}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <FiPlay className="h-4 w-4" aria-hidden />
+              {project.demoLabel ?? "Try interactive demo"}
+            </Link>
+          )}
           {hasCaseStudy && (
             <button
               type="button"
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className={classNames(
+                "inline-flex items-center gap-1.5 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                project.demoHref
+                  ? "border-border text-foreground hover:border-accent/40 hover:bg-muted"
+                  : "border-accent bg-accent text-accent-foreground hover:brightness-110",
+              )}
             >
               {open ? "Hide case study" : "Read case study"}
               <FiChevronDown

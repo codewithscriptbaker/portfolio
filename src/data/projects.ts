@@ -40,6 +40,9 @@ export type PortfolioProject = {
   features?: ProjectFeature[];
   sourceCodeHref: string;
   liveWebsiteHref?: string;
+  /** Frontend-only interactive demo route */
+  demoHref?: string;
+  demoLabel?: string;
   caseStudy?: ProjectCaseStudy;
 };
 
@@ -119,6 +122,8 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
+    demoHref: "/demo/transapp",
+    demoLabel: "Try interactive demo",
     caseStudy: {
       problem:
         "Teams needed secure multilingual document and media workflows without cloud APIs — plus visibility and control over long-running jobs.",
@@ -202,6 +207,8 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
+    demoHref: "/demo/helix",
+    demoLabel: "Try interactive demo",
     caseStudy: {
       problem:
         "Teams needed a private intelligence workspace — chat, document Q&A, project context, and document generation — without depending only on public cloud AI apps.",

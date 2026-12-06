@@ -65,16 +65,19 @@ export interface ContactFormProps {
   isSubmitting: boolean;
   // eslint-disable-next-line
   handleSubmit: (values: ContactFormValues) => Promise<void>;
+  initialValues?: Partial<ContactFormValues>;
 }
 
 export default function ContactForm({
   isSubmitting,
   handleSubmit,
+  initialValues,
 }: ContactFormProps) {
   return (
     <>
       <Formik
-        initialValues={initialFormValues}
+        initialValues={{ ...initialFormValues, ...initialValues }}
+        enableReinitialize
         validationSchema={mailValidationSchema}
         onSubmit={handleSubmit}
         validateOnChange
