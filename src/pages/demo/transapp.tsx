@@ -9,13 +9,13 @@ export default function TransappDemoPage() {
     <>
       <NextSeo
         title={`Transapp interactive demo | ${siteMetadata.companyName}`}
-        description="Try a simulated Transapp workflow — start a job, watch progress, cancel mid-run, and review history. No backend required."
+        description="Try a simulated Transapp workspace — Briefs home, Translate with Active job cancel, Transcribe, and History. No backend required."
         canonical={`${siteMetadata.siteUrl}/demo/transapp`}
       />
       <DemoShell
         productName="Transapp"
         title="Interactive demo"
-        description="Translate or transcribe a sample file with live job progress and cancel-on-runtime — all simulated in your browser."
+        description="Same shell as the live product: Home → Translate (Single) with Active job + cancel → result → Transcribe → History. Fully simulated in your browser."
       >
         <TransappDemo />
       </DemoShell>

@@ -1,78 +1,115 @@
-export type TransappSampleFile = {
-  id: string;
-  name: string;
-  kind: "docx" | "pdf" | "audio";
-  sizeLabel: string;
-  sourceLang: string;
-  targetLang: string;
-  totalBlocks: number;
-  resultPreview: string;
-};
+export type TransappTab = "home" | "translate" | "transcribe" | "history";
+
+export type TransappJobStatus =
+  | "idle"
+  | "queued"
+  | "running"
+  | "done"
+  | "cancelled"
+  | "failed";
 
 export type TransappHistoryItem = {
   id: string;
-  name: string;
-  status: "DONE" | "FAILED" | "CANCELLED";
-  type: "Translate" | "Transcribe";
+  title: string;
+  task: "translate" | "transcribe";
+  status:
+    | "done"
+    | "failed"
+    | "cancelled"
+    | "queued"
+    | "translating"
+    | "transcribing";
+  projectName?: string;
   when: string;
+  favorite?: boolean;
+  sourceLang: string;
+  targetLang: string | null;
+  preview: string;
 };
 
-export const TRANSAPP_SAMPLES: TransappSampleFile[] = [
-  {
-    id: "contract",
-    name: "vendor-contract.docx",
-    kind: "docx",
-    sizeLabel: "84 KB",
-    sourceLang: "English",
-    targetLang: "Urdu",
-    totalBlocks: 35,
-    resultPreview:
-      "یہ معاہدہ بارہ (12) ماہ کے لیے نافذ العمل رہے گا، جب تک کہ کوئی فریق تحریری نوٹس کے ذریعے ختم نہ کرے۔ تجدید خودکار طور پر ہوگی جب تک کہ اختتام سے تیس دن پہلے نوٹس نہ دیا جائے۔",
-  },
-  {
-    id: "briefing",
-    name: "ops-briefing.pdf",
-    kind: "pdf",
-    sizeLabel: "220 KB",
-    sourceLang: "English",
-    targetLang: "Arabic",
-    totalBlocks: 28,
-    resultPreview:
-      "تظل نافذة الصيانة مجدولة يوم الخميس بين الساعة 02:00 و04:00 بتوقيت UTC. يجب على الفرق تأكيد جاهزية النسخ الاحتياطي قبل البدء.",
-  },
-  {
-    id: "audio",
-    name: "field-note.wav",
-    kind: "audio",
-    sizeLabel: "3.1 MB",
-    sourceLang: "English",
-    targetLang: "English",
-    totalBlocks: 18,
-    resultPreview:
-      "[00:00] Site check complete. Power stable.\n[00:12] Backup generator tested — OK.\n[00:28] Recommend deferring firmware until next window.",
-  },
-];
+export const TRANSAPP_TAGLINE =
+  "Convert text, files, or speech into another language. Templates appear after translate.";
+
+export const TRANSAPP_TARGETS = [
+  { value: "urd_Arab", label: "Urdu" },
+  { value: "deu_Latn", label: "German" },
+  { value: "arb_Arab", label: "Arabic" },
+  { value: "fra_Latn", label: "French" },
+] as const;
+
+export const TRANSAPP_SAMPLE_FILE = {
+  name: "new-chat.docx",
+  sizeLabel: "38.1 KB",
+  totalBlocks: 45,
+};
+
+export const TRANSAPP_SAMPLE_SOURCE =
+  "This agreement remains in force for twelve (12) months unless either party gives written notice. Renewal is automatic unless notice is given thirty days before the term ends.";
+
+export const TRANSAPP_SAMPLE_RESULT: Record<string, string> = {
+  urd_Arab:
+    "یہ معاہدہ بارہ (12) ماہ کے لیے نافذ العمل رہے گا، جب تک کہ کوئی فریق تحریری نوٹس نہ دے۔ تجدید خودکار طور پر ہوگی جب تک کہ اختتام سے تیس دن پہلے نوٹس نہ دیا جائے۔",
+  deu_Latn:
+    "Diese Vereinbarung bleibt zwölf (12) Monate in Kraft, sofern keine Partei schriftlich kündigt. Die Verlängerung erfolgt automatisch, sofern nicht dreißig Tage vor Ablauf gekündigt wird.",
+  arb_Arab:
+    "يظل هذا الاتفاق ساريًا لمدة اثني عشر (12) شهرًا ما لم يقدم أي طرف إشعارًا كتابيًا. يتم التجديد تلقائيًا ما لم يُقدَّم إشعار قبل ثلاثين يومًا من نهاية المدة.",
+  fra_Latn:
+    "Le présent accord reste en vigueur pendant douze (12) mois sauf résiliation écrite. Le renouvellement est automatique sauf préavis trente jours avant la fin du terme.",
+};
+
+export const TRANSAPP_TRANSCRIBE_SAMPLE = {
+  name: "field-note.wav",
+  sizeLabel: "3.1 MB",
+  totalBlocks: 18,
+  transcript:
+    "[00:00] Site check complete. Power stable.\n[00:12] Backup generator tested — OK.\n[00:28] Recommend deferring firmware until next window.",
+};
 
 export const TRANSAPP_SEED_HISTORY: TransappHistoryItem[] = [
   {
     id: "h1",
-    name: "safety-manual.pdf",
-    status: "DONE",
-    type: "Translate",
+    title: "Vendor MSA renewal clause",
+    task: "translate",
+    status: "done",
+    projectName: "Legal",
     when: "Yesterday",
+    favorite: true,
+    sourceLang: "English",
+    targetLang: "Urdu",
+    preview:
+      "یہ معاہدہ بارہ ماہ کے لیے نافذ العمل رہے گا، جب تک کہ کوئی فریق تحریری نوٹس نہ دے۔",
   },
   {
     id: "h2",
-    name: "standup-recap.m4a",
-    status: "DONE",
-    type: "Transcribe",
+    title: "Ops briefing — maintenance window",
+    task: "translate",
+    status: "done",
+    projectName: "Ops",
     when: "2 days ago",
+    sourceLang: "English",
+    targetLang: "Arabic",
+    preview:
+      "تظل نافذة الصيانة مجدولة يوم الخميس بين الساعة 02:00 و04:00 بتوقيت UTC.",
   },
   {
     id: "h3",
-    name: "legacy-scan.pdf",
-    status: "FAILED",
-    type: "Translate",
+    title: "Field note recording",
+    task: "transcribe",
+    status: "done",
+    when: "3 days ago",
+    sourceLang: "English",
+    targetLang: null,
+    preview:
+      "[00:00] Site check complete. Power stable.\n[00:12] Backup generator tested — OK.",
+  },
+  {
+    id: "h4",
+    title: "Legacy scan batch",
+    task: "translate",
+    status: "failed",
     when: "Last week",
+    sourceLang: "English",
+    targetLang: "French",
+    preview: "Job failed — document unreadable.",
   },
 ];
