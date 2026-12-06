@@ -15,7 +15,7 @@ export const siteMetadata = {
   image: "/static/homepage.png",
   twitterImage: "/static/homepage.png",
   socialBanner: "/static/homepage.png",
-  email: "scriptrunner@gmail.com",
+  email: "contact@cleancraft.dev",
   github: "https://github.com/codewithscriptbaker",
   twitter: "https://twitter.com/sawaizportfolio",
   linkedin: "https://www.linkedin.com/in/muhammad-sawaiz-668976246",
