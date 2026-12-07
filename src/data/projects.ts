@@ -278,6 +278,8 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
+    demoHref: "https://sheetmind.cleancraft.dev",
+    demoLabel: "Try interactive demo",
     caseStudy: {
       problem:
         "Teams need answers from spreadsheets without writing SQL or formulas — and they need to trust how those answers were produced.",
