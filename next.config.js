@@ -13,6 +13,20 @@ const nextConfig = withBundleAnalyzer({
   images: {
     domains: ["https://flagcdn.com"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/demo/helix",
+        destination: "https://helix.cleancraft.dev",
+        permanent: false,
+      },
+      {
+        source: "/demo/transapp",
+        destination: "https://transapp.cleancraft.dev",
+        permanent: false,
+      },
+    ];
+  },
   webpack: (config) => {
     config.module.rules.push({
       test: /\.svg$/i,
