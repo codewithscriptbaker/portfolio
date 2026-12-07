@@ -189,15 +189,26 @@ export default function ProjectCard({
         )}
 
         <div className="mt-auto flex flex-wrap gap-2.5 pt-1.5">
-          {project.demoHref && (
-            <Link
-              href={project.demoHref}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <FiPlay className="h-4 w-4" aria-hidden />
-              {project.demoLabel ?? "Try interactive demo"}
-            </Link>
-          )}
+          {project.demoHref &&
+            (project.demoHref.startsWith("http") ? (
+              <a
+                href={project.demoHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <FiPlay className="h-4 w-4" aria-hidden />
+                {project.demoLabel ?? "Try interactive demo"}
+              </a>
+            ) : (
+              <Link
+                href={project.demoHref}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <FiPlay className="h-4 w-4" aria-hidden />
+                {project.demoLabel ?? "Try interactive demo"}
+              </Link>
+            ))}
           {hasCaseStudy && (
             <button
               type="button"

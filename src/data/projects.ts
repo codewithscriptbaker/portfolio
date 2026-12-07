@@ -122,7 +122,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
-    demoHref: "/demo/transapp",
+    demoHref: "https://transapp.cleancraft.dev",
     demoLabel: "Try interactive demo",
     caseStudy: {
       problem:
