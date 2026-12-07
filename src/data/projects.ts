@@ -207,7 +207,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
-    demoHref: "/demo/helix",
+    demoHref: "https://helix.cleancraft.dev",
     demoLabel: "Try interactive demo",
     caseStudy: {
       problem:
