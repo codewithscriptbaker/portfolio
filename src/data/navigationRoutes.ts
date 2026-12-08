@@ -6,6 +6,5 @@ export const routes: NavbarRoutes = [
   { title: "Services", href: "#services" },
   { title: "Capabilities", href: "#capabilities" },
   { title: "Work", href: "#work" },
-  { title: "Team", href: "#team" },
   { title: "Contact", href: "#contact" },
 ];

@@ -9,7 +9,6 @@ import HomeServices from "@/components/home-services";
 import SkillsShowcase from "@/components/skills/skills-showcase";
 import HomeProjects from "@/components/home-projects";
 import HomeTestimonials from "@/components/home-testimonials";
-import HomeTeam from "@/components/home-team";
 import { SKILLS_DATA } from "@/data/skills";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { scrollToSection } from "@/hooks/useActiveSection";
@@ -66,7 +65,6 @@ export default function Home() {
       <SkillsShowcase skills={SKILLS_DATA} />
       <HomeProjects />
       <HomeTestimonials />
-      <HomeTeam />
     </>
   );
 }
