@@ -25,6 +25,11 @@ const nextConfig = withBundleAnalyzer({
         destination: "https://transapp.cleancraft.dev",
         permanent: false,
       },
+      {
+        source: "/demo/mngment",
+        destination: "https://mngment.cleancraft.dev",
+        permanent: false,
+      },
     ];
   },
   webpack: (config) => {

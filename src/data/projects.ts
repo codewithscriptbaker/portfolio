@@ -350,6 +350,8 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
+    demoHref: "https://mngment.cleancraft.dev",
+    demoLabel: "Try interactive demo",
     caseStudy: {
       problem:
         "Every vertical wants its own management software — schools, clinics, cafés, gyms — but building separate apps for each industry does not scale.",
