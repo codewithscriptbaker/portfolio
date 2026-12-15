@@ -6,15 +6,25 @@ import { DefaultSeo } from "next-seo";
 import { ThemeProvider } from "next-themes";
 import { AnimatePresence } from "framer-motion";
 
+import { geist, geistMono, newsreader } from "@/fonts";
 import MainLayout from "@/layout/main-layout";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
+import { useClickTracking } from "@/utility/analytics";
 import "@/styles/globals.css";
 import "@/styles/site.css";
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
+  useClickTracking();
   return (
     <>
+      <style jsx global>{`
+        :root {
+          --font-sans: ${geist.style.fontFamily};
+          --font-serif: ${newsreader.style.fontFamily};
+          --font-mono: ${geistMono.style.fontFamily};
+        }
+      `}</style>
       <DefaultSeo
         defaultTitle={`${siteMetadata.companyName} | ${siteMetadata.tagline}`}
         description={siteMetadata.description}
@@ -26,17 +36,18 @@ export default function App({ Component, pageProps }: AppProps) {
           images: [
             {
               url: `${siteMetadata.siteUrl}${siteMetadata.twitterImage}`,
-              alt: `${siteMetadata.companyName} — production AI systems`,
+              width: 1024,
+              height: 575,
+              alt: `${siteMetadata.companyName} — AI & web development studio`,
             },
           ],
         }}
-        additionalLinkTags={[
-          {
-            rel: "icon",
-            href: "/favicon.svg?v=5",
-            type: "image/svg+xml",
-          },
-        ]}
+        twitter={{
+          ...(siteMetadata.twitterHandle && {
+            site: siteMetadata.twitterHandle,
+          }),
+          cardType: "summary_large_image",
+        }}
       />
       <ThemeProvider
         attribute="class"

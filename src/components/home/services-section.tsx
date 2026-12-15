@@ -1,45 +1,6 @@
-const SERVICES = [
-  {
-    no: "01",
-    title: "Offline & air-gapped AI",
-    body: "Self-hosted translation, transcription, and intelligence pipelines that run without public cloud APIs.",
-    deliver: [
-      "Air-gapped deployments",
-      "Local model serving",
-      "Secure media processing",
-    ],
-  },
-  {
-    no: "02",
-    title: "Document intelligence & RAG",
-    body: "Private RAG systems with hybrid retrieval, OCR ingestion, citations, and auditable answers.",
-    deliver: [
-      "Cited document Q&A",
-      "OCR + hybrid search",
-      "Self-hosted LLM stacks",
-    ],
-  },
-  {
-    no: "03",
-    title: "Speech & multilingual NLP",
-    body: "Production speech-to-text, translation, and structured reporting across English, Urdu, and more.",
-    deliver: [
-      "Whisper / NLLB pipelines",
-      "Speaker-aware analysis",
-      "Briefing & export workflows",
-    ],
-  },
-  {
-    no: "04",
-    title: "Custom ML product engineering",
-    body: "End-to-end AI products — from model fine-tuning to FastAPI/Django backends and Next.js interfaces.",
-    deliver: [
-      "LLM fine-tuning",
-      "Scalable Python APIs",
-      "Production monitoring",
-    ],
-  },
-];
+import Link from "next/link";
+
+import { SERVICE_PAGES } from "@/data/service-pages";
 
 export default function ServicesSection() {
   return (
@@ -53,23 +14,33 @@ export default function ServicesSection() {
             What we design, build and <span className="serif">ship.</span>
           </h2>
           <p>
-            For teams that need reliable AI in production — and often, AI that
-            never leaves their network.
+            AI apps, AI model integration, web apps and websites, delivered by
+            one team from first idea to production.
           </p>
         </header>
 
         <ol className="services-list" role="list">
-          {SERVICES.map((s) => (
-            <li className="service reveal" key={s.no}>
-              <span className="service-no">{s.no}</span>
+          {SERVICE_PAGES.map((s, i) => (
+            <li className="service reveal" key={s.slug}>
+              <span className="service-no">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <div className="service-title">
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
+                <h3>
+                  <Link href={`/services/${s.slug}`}>{s.name}</Link>
+                </h3>
+                <p>{s.summary}</p>
+                <Link
+                  className="link service-link"
+                  href={`/services/${s.slug}`}
+                >
+                  Explore {s.name} <span aria-hidden="true">→</span>
+                </Link>
               </div>
               <div className="service-deliver">
                 <h4>Typical deliverables</h4>
                 <ul role="list">
-                  {s.deliver.map((d) => (
+                  {s.deliverables.map((d) => (
                     <li key={d}>{d}</li>
                   ))}
                 </ul>

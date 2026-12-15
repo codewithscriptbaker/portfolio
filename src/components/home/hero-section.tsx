@@ -6,17 +6,18 @@ export default function HeroSection() {
           <p className="availability">
             <span className="status-dot" aria-hidden="true" />
             <span>
-              <strong>Accepting new projects</strong> · AI product engineering
+              <strong>Accepting new projects</strong> · AI &amp; web development
+              studio
             </span>
           </p>
           <h1 id="hero-title">
-            Production AI systems for the{" "}
+            AI apps and web apps, built for the{" "}
             <span className="serif">real world.</span>
           </h1>
           <p className="hero-lead">
-            We design and ship production AI for multilingual translation,
-            speech transcription, document intelligence, and structured
-            reporting — including <strong>air-gapped deployments</strong>.
+            We build AI apps, integrate AI models into your product, and develop
+            fast, modern web apps and websites, from MVP to production,
+            including <strong>private and air-gapped deployments</strong>.
           </p>
           <div className="hero-cta">
             <a className="btn btn-primary" href="#contact">
@@ -30,12 +31,12 @@ export default function HeroSection() {
             </a>
           </div>
           <p className="hero-meta" aria-label="Core stack">
-            <span>Python</span>
-            <span>Django / FastAPI</span>
-            <span>Whisper</span>
-            <span>NLLB</span>
+            <span>LLMs</span>
             <span>RAG</span>
+            <span>Python</span>
+            <span>FastAPI / Django</span>
             <span>Next.js</span>
+            <span>React</span>
           </p>
         </div>
 

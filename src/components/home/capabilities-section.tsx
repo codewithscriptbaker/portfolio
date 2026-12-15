@@ -31,7 +31,7 @@ const CAPS = [
   {
     id: "cap-fe",
     title: "Frontend",
-    badge: "Product",
+    badge: "Core",
     items: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap 5"],
   },
   {
@@ -60,8 +60,8 @@ export default function CapabilitiesSection() {
             The stack behind <span className="serif">the systems.</span>
           </h2>
           <p>
-            Core stack for AI/ML systems and Python backends — supporting
-            infrastructure available on request.
+            The AI, web and backend stack we use to build AI apps, web apps and
+            websites — supporting infrastructure available on request.
           </p>
         </header>
 

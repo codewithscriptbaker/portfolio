@@ -16,6 +16,16 @@ const nextConfig = withBundleAnalyzer({
   async redirects() {
     return [
       {
+        source: "/about",
+        destination: "/#about",
+        permanent: true,
+      },
+      {
+        source: "/projects",
+        destination: "/#work",
+        permanent: true,
+      },
+      {
         source: "/demo/helix",
         destination: "https://helix.cleancraft.dev",
         permanent: false,

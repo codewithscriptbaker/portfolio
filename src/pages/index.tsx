@@ -11,8 +11,60 @@ import HeroSection from "@/components/home/hero-section";
 import ProcessSection from "@/components/home/process-section";
 import ServicesSection from "@/components/home/services-section";
 import WorkSection from "@/components/home/work-section";
+import { SERVICE_PAGES } from "@/data/service-pages";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { scrollToSection } from "@/hooks/useActiveSection";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteMetadata.siteUrl}/#organization`,
+      name: siteMetadata.companyName,
+      url: siteMetadata.siteUrl,
+      logo: `${siteMetadata.siteUrl}${siteMetadata.siteLogo}`,
+      image: `${siteMetadata.siteUrl}${siteMetadata.socialBanner}`,
+      description: siteMetadata.description,
+      email: siteMetadata.email,
+      sameAs: [
+        siteMetadata.github,
+        siteMetadata.linkedin,
+        siteMetadata.twitter,
+      ].filter(Boolean),
+      knowsAbout: [
+        "AI app development",
+        "LLM integration",
+        "Web application development",
+        "Website development",
+        "Retrieval-augmented generation",
+        "Offline AI",
+        "Speech recognition",
+        "Machine translation",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services",
+        itemListElement: SERVICE_PAGES.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.name,
+            url: `${siteMetadata.siteUrl}/services/${s.slug}`,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteMetadata.siteUrl}/#website`,
+      name: siteMetadata.siteName,
+      url: siteMetadata.siteUrl,
+      inLanguage: siteMetadata.locale,
+      publisher: { "@id": `${siteMetadata.siteUrl}/#organization` },
+    },
+  ],
+};
 
 export default function Home() {
   useEffect(() => {
@@ -35,22 +87,14 @@ export default function Home() {
           images: [
             {
               url: `${siteMetadata.siteUrl}${siteMetadata.twitterImage}`,
-              alt: `${siteMetadata.companyName} — production AI systems`,
+              width: 1024,
+              height: 575,
+              alt: `${siteMetadata.companyName} — AI & web development studio`,
             },
           ],
           siteName: siteMetadata.siteName,
           type: "website",
         }}
-        twitter={{
-          cardType: "summary_large_image",
-        }}
-        additionalMetaTags={[
-          {
-            property: "keywords",
-            content:
-              "CleanCraft, AI Engineering, Machine Learning, NLP, RAG, Document Intelligence, Whisper, NLLB, FastAPI, Django, Python, Next.js, Air-gapped AI",
-          },
-        ]}
       />
       <Head>
         {siteMetadata.googleSiteVerification && (
@@ -59,6 +103,10 @@ export default function Home() {
             content={siteMetadata.googleSiteVerification}
           />
         )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </Head>
       <HeroSection />
       <FactsSection />

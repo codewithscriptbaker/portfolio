@@ -25,6 +25,10 @@ export type ProjectTag = {
 
 export type PortfolioProject = {
   name: string;
+  /** <title> for the case study page, aim for under 60 characters */
+  seoTitle: string;
+  /** "Built for" list on the case study page */
+  audience: string[];
   favicon: string;
   imageUrl: string[];
   imageAlt: string;
@@ -68,15 +72,21 @@ export type ProjectFilterId = (typeof PROJECT_FILTERS)[number]["id"];
 export const PROJECTS_CARD: PortfolioProject[] = [
   {
     name: "Transapp",
+    seoTitle: "Transapp: Offline Translation & Transcription App",
+    audience: [
+      "Government and defence teams on air-gapped networks",
+      "Legal and compliance teams handling sensitive documents",
+      "Organisations translating English and Urdu content at volume",
+    ],
     favicon: "/favicon.svg",
     featured: true,
     categories: ["offline"],
     imageUrl: [
-      "/images/projects/transapp/02-translate-progress.png",
-      "/images/projects/transapp/03-translate-result.png",
-      "/images/projects/transapp/04-transcribe.png",
-      "/images/projects/transapp/05-history.png",
-      "/images/projects/transapp/01-home.png",
+      "/images/projects/transapp/02-translate-progress.webp",
+      "/images/projects/transapp/03-translate-result.webp",
+      "/images/projects/transapp/04-transcribe.webp",
+      "/images/projects/transapp/05-history.webp",
+      "/images/projects/transapp/01-home.webp",
     ],
     imageAlt:
       "Transapp product screens: live translate progress, results, transcription, history, and home",
@@ -135,7 +145,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     demoHref: "https://transapp.cleancraft.dev",
     demoLabel: "Try interactive demo",
     deployment: "Air-gapped / on-prem",
-    featuredHover: "/images/projects/transapp/05-history.png",
+    featuredHover: "/images/projects/transapp/05-history.webp",
     workflowSteps: [
       "DOCX / PDF / audio",
       "FastAPI",
@@ -155,16 +165,22 @@ export const PROJECTS_CARD: PortfolioProject[] = [
   },
   {
     name: "Helix",
+    seoTitle: "Helix: Self-Hosted RAG Workspace for Documents",
+    audience: [
+      "Teams that want ChatGPT-style chat over internal documents",
+      "Organisations that must keep data on their own servers",
+      "Researchers and analysts working across many files",
+    ],
     favicon: "/favicon.svg",
     featured: true,
     categories: ["offline", "rag"],
     imageUrl: [
-      "/images/projects/helix/02-chat-generation.png",
-      "/images/projects/helix/03-project-rag.png",
-      "/images/projects/helix/04-notes.png",
-      "/images/projects/helix/06-settings.png",
-      "/images/projects/helix/01-home.png",
-      "/images/projects/helix/05-mcp-tools.png",
+      "/images/projects/helix/02-chat-generation.webp",
+      "/images/projects/helix/03-project-rag.webp",
+      "/images/projects/helix/04-notes.webp",
+      "/images/projects/helix/06-settings.webp",
+      "/images/projects/helix/01-home.webp",
+      "/images/projects/helix/05-mcp-tools.webp",
     ],
     imageAlt:
       "Helix intelligence workspace: chat, project RAG, notes, settings, home, and MCP tools",
@@ -230,7 +246,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     demoHref: "https://helix.cleancraft.dev",
     demoLabel: "Try interactive demo",
     deployment: "Self-hosted · local or remote models",
-    featuredHover: "/images/projects/helix/03-project-rag.png",
+    featuredHover: "/images/projects/helix/03-project-rag.webp",
     workflowSteps: [
       "Project documents",
       "Ingest & index",
@@ -250,14 +266,20 @@ export const PROJECTS_CARD: PortfolioProject[] = [
   },
   {
     name: "SheetMind",
+    seoTitle: "SheetMind: AI Spreadsheet Q&A with SQL Evidence",
+    audience: [
+      "Finance and operations teams working in Excel",
+      "Analysts who need answers they can verify",
+      "Businesses without a dedicated data team",
+    ],
     favicon: "/favicon.svg",
     categories: ["rag"],
     imageUrl: [
-      "/images/projects/sheetmind/01-home.png",
-      "/images/projects/sheetmind/02-chat-qa.png",
-      "/images/projects/sheetmind/03-evidence-answer.png",
-      "/images/projects/sheetmind/04-file-preview.png",
-      "/images/projects/sheetmind/05-api-settings.png",
+      "/images/projects/sheetmind/01-home.webp",
+      "/images/projects/sheetmind/02-chat-qa.webp",
+      "/images/projects/sheetmind/03-evidence-answer.webp",
+      "/images/projects/sheetmind/04-file-preview.webp",
+      "/images/projects/sheetmind/05-api-settings.webp",
     ],
     imageAlt:
       "SheetMind screens: home capabilities, spreadsheet Q&A chat, SQL evidence answers, Excel file preview, and API settings",
@@ -310,7 +332,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     sourceCodeHref: siteMetadata.github,
     demoHref: "https://sheetmind.cleancraft.dev",
     demoLabel: "Try interactive demo",
-    rowThumb: "/images/projects/sheetmind/03-evidence-answer.png",
+    rowThumb: "/images/projects/sheetmind/03-evidence-answer.webp",
     workflowSteps: [
       "CSV / TSV / Excel",
       "Session",
@@ -330,15 +352,21 @@ export const PROJECTS_CARD: PortfolioProject[] = [
   },
   {
     name: "Management Platform",
+    seoTitle: "Multi-Tenant SaaS for Schools & Clinics | Case Study",
+    audience: [
+      "Schools managing fees, exams and attendance",
+      "Clinics and small businesses needing one admin system",
+      "Founders building a modular, multi-tenant SaaS",
+    ],
     favicon: "/favicon.svg",
     categories: ["saas"],
     imageUrl: [
-      "/images/projects/mngment/01-platform-orgs.png",
-      "/images/projects/mngment/02-module-catalog.png",
-      "/images/projects/mngment/03-org-modules.png",
-      "/images/projects/mngment/04-school-dashboard.png",
-      "/images/projects/mngment/05-fees.png",
-      "/images/projects/mngment/06-exams.png",
+      "/images/projects/mngment/01-platform-orgs.webp",
+      "/images/projects/mngment/02-module-catalog.webp",
+      "/images/projects/mngment/03-org-modules.webp",
+      "/images/projects/mngment/04-school-dashboard.webp",
+      "/images/projects/mngment/05-fees.webp",
+      "/images/projects/mngment/06-exams.webp",
     ],
     imageAlt:
       "Management Platform screens: tenant organisations, module catalog, per-org module switches, school dashboard, fees, and exams",
@@ -391,7 +419,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     sourceCodeHref: siteMetadata.github,
     demoHref: "https://mngment.cleancraft.dev",
     demoLabel: "Try interactive demo",
-    rowThumb: "/images/projects/mngment/04-school-dashboard.png",
+    rowThumb: "/images/projects/mngment/04-school-dashboard.webp",
     workflowSteps: [
       "Industry template",
       "Provision tenant",
@@ -410,14 +438,20 @@ export const PROJECTS_CARD: PortfolioProject[] = [
   },
   {
     name: "MediaPort",
+    seoTitle: "MediaPort: Browser App to Download & Trim Media",
+    audience: [
+      "Content creators and social media teams",
+      "Teams that repurpose video clips quickly",
+      "Anyone who needs a browser-based trim tool",
+    ],
     favicon: "/favicon.svg",
     categories: ["saas"],
     imageUrl: [
-      "/images/projects/mediaport/02-download-progress.png",
-      "/images/projects/mediaport/01-preview-quality.png",
-      "/images/projects/mediaport/03-download-ready.png",
-      "/images/projects/mediaport/04-edit-trim.png",
-      "/images/projects/mediaport/05-trim-result.png",
+      "/images/projects/mediaport/02-download-progress.webp",
+      "/images/projects/mediaport/01-preview-quality.webp",
+      "/images/projects/mediaport/03-download-ready.webp",
+      "/images/projects/mediaport/04-edit-trim.webp",
+      "/images/projects/mediaport/05-trim-result.webp",
     ],
     imageAlt:
       "MediaPort screens: download progress, preview and quality select, ready download, video trim editor, and trim result",
@@ -462,7 +496,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
-    rowThumb: "/images/projects/mediaport/04-edit-trim.png",
+    rowThumb: "/images/projects/mediaport/04-edit-trim.webp",
     workflowSteps: [
       "Paste link",
       "Preview & choose quality",

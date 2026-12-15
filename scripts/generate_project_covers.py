@@ -59,16 +59,6 @@ covers = {
             (80, 480, 500, 40, "#2d221a"),
         ],
     ),
-    "portfolio.svg": make_svg(
-        "Muhammad Sawaiz",
-        "AI Engineer portfolio · Next.js · ML and NLP",
-        [
-            (80, 200, 500, 280, "#241c16"),
-            (600, 200, 520, 130, "#2d221a"),
-            (600, 350, 250, 130, "#241c16"),
-            (870, 350, 250, 130, "#241c16"),
-        ],
-    ),
 }
 
 for name, content in covers.items():
