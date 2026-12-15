@@ -9,10 +9,10 @@ export interface MainLayoutProps {
 
 export default function MainLayout(props: MainLayoutProps) {
   return (
-    <>
+    <div id="top">
       <SiteHeader />
       <main id="main">{props.children}</main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

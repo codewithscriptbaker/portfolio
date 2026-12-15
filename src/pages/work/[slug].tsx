@@ -135,6 +135,12 @@ export default function CaseStudyPage({ project, index, next }: Props) {
                 <dt>Category</dt>
                 <dd>{catLabel}</dd>
               </div>
+              {project.deployment && (
+                <div>
+                  <dt>Deployment</dt>
+                  <dd>{project.deployment}</dd>
+                </div>
+              )}
               <div>
                 <dt>Stack</dt>
                 <dd>
@@ -176,6 +182,11 @@ export default function CaseStudyPage({ project, index, next }: Props) {
                 <li>
                   <a href="#overview">Overview</a>
                 </li>
+                {project.workflowSteps && project.workflowSteps.length > 0 && (
+                  <li>
+                    <a href="#workflow">System workflow</a>
+                  </li>
+                )}
                 {project.features && project.features.length > 0 && (
                   <li>
                     <a href="#features">Key features</a>
@@ -216,6 +227,34 @@ export default function CaseStudyPage({ project, index, next }: Props) {
               )}
             </section>
 
+            {project.workflowSteps && project.workflowSteps.length > 0 && (
+              <section
+                className="cs-block reveal"
+                id="workflow"
+                aria-labelledby="h-workflow"
+              >
+                <h2 id="h-workflow">
+                  <span className="n">02</span>System workflow
+                </h2>
+                <ol className="flow" role="list" aria-label="Workflow steps">
+                  {project.workflowSteps.flatMap((step, i) => {
+                    const chip = <li key={step}>{step}</li>;
+                    if (i === 0) return [chip];
+                    return [
+                      <li
+                        key={`${step}-arrow`}
+                        className="arrow"
+                        aria-hidden="true"
+                      >
+                        →
+                      </li>,
+                      chip,
+                    ];
+                  })}
+                </ol>
+              </section>
+            )}
+
             {project.features && project.features.length > 0 && (
               <section
                 className="cs-block"
@@ -223,13 +262,19 @@ export default function CaseStudyPage({ project, index, next }: Props) {
                 aria-labelledby="h-features"
               >
                 <h2 id="h-features">
-                  <span className="n">02</span>Key features
+                  <span className="n">
+                    {project.workflowSteps?.length ? "03" : "02"}
+                  </span>
+                  Key features
                 </h2>
                 <div className="features">
                   {project.features.map((f, i) => {
+                    const textOnly = Boolean(f.textOnly);
                     const imgIdx = f.imageIndex ?? i;
-                    const img = project.imageUrl[imgIdx];
-                    const caption = project.captions?.[imgIdx];
+                    const img = textOnly ? undefined : project.imageUrl[imgIdx];
+                    const caption = textOnly
+                      ? undefined
+                      : project.captions?.[imgIdx];
                     return (
                       <article
                         key={f.title}
@@ -272,7 +317,13 @@ export default function CaseStudyPage({ project, index, next }: Props) {
             >
               <h2 id="h-screens">
                 <span className="n">
-                  {project.features?.length ? "03" : "02"}
+                  {project.workflowSteps?.length
+                    ? project.features?.length
+                      ? "04"
+                      : "03"
+                    : project.features?.length
+                    ? "03"
+                    : "02"}
                 </span>
                 All screens
               </h2>
@@ -328,7 +379,9 @@ export default function CaseStudyPage({ project, index, next }: Props) {
 
       <section className="cta-band">
         <div className="container">
-          <h2>Building something similar?</h2>
+          <h2>
+            Need something like <strong>{project.name}</strong> for your team?
+          </h2>
           <Link className="btn btn-primary" href="/#contact">
             Start a project{" "}
             <span className="arrow" aria-hidden="true">

@@ -1,6 +1,6 @@
 export default function HeroSection() {
   return (
-    <section className="hero" aria-labelledby="hero-title" id="top">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="grid-12 container">
         <div className="hero-copy">
           <p className="availability">

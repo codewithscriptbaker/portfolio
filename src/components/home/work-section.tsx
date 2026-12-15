@@ -34,7 +34,8 @@ function FeaturedProject({
   const slug = projectSlug(project.name);
   const href = `/work/${slug}`;
   const primary = project.imageUrl[0];
-  const alt = project.imageUrl[1] ?? project.imageUrl[0];
+  const alt =
+    project.featuredHover ?? project.imageUrl[1] ?? project.imageUrl[0];
 
   return (
     <article
@@ -221,7 +222,7 @@ export default function WorkSection() {
                   <div className="thumb">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={p.imageUrl[0]}
+                      src={p.rowThumb ?? p.imageUrl[0]}
                       alt=""
                       width={1024}
                       height={575}

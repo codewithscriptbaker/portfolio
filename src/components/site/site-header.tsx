@@ -45,11 +45,20 @@ export default function SiteHeader() {
 
           <nav className="nav" aria-label="Primary">
             <ul role="list">
-              {routes.map((r) => (
-                <li key={r.href}>
-                  <a href={navHref(r.href)}>{r.title}</a>
-                </li>
-              ))}
+              {routes.map((r) => {
+                const onWork =
+                  r.href === "#work" && router.pathname.startsWith("/work");
+                return (
+                  <li key={r.href}>
+                    <a
+                      href={navHref(r.href)}
+                      aria-current={onWork ? "page" : undefined}
+                    >
+                      {r.title}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

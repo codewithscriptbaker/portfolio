@@ -13,6 +13,8 @@ export type ProjectFeature = {
   description: string;
   /** Screenshot index in imageUrl to jump to when selected */
   imageIndex?: number;
+  /** Text-only feature block (no screenshot), matching mockup */
+  textOnly?: boolean;
 };
 
 export type ProjectTag = {
@@ -44,6 +46,14 @@ export type PortfolioProject = {
   demoHref?: string;
   demoLabel?: string;
   caseStudy?: ProjectCaseStudy;
+  /** Aside “Deployment” on case study pages */
+  deployment?: string;
+  /** Workflow chips for case study ol.flow (arrows inserted between) */
+  workflowSteps?: string[];
+  /** Thumbnail on homepage project-index rows */
+  rowThumb?: string;
+  /** Hover image for featured cards (defaults to imageUrl[1]) */
+  featuredHover?: string;
 };
 
 export const PROJECT_FILTERS = [
@@ -106,7 +116,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
         title: "Cancel on runtime",
         description:
           "Stop a running Celery job mid-process from the Active job panel — no worker restart required. Same control for translate and transcribe.",
-        imageIndex: 0,
+        textOnly: true,
       },
       {
         title: "Transcription",
@@ -124,6 +134,16 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     sourceCodeHref: siteMetadata.github,
     demoHref: "https://transapp.cleancraft.dev",
     demoLabel: "Try interactive demo",
+    deployment: "Air-gapped / on-prem",
+    featuredHover: "/images/projects/transapp/05-history.png",
+    workflowSteps: [
+      "DOCX / PDF / audio",
+      "FastAPI",
+      "Celery job",
+      "Local NLLB · Whisper",
+      "Review & approve",
+      "Encrypted history",
+    ],
     caseStudy: {
       problem:
         "Teams needed secure multilingual document and media workflows without cloud APIs — plus visibility and control over long-running jobs.",
@@ -209,6 +229,16 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     sourceCodeHref: siteMetadata.github,
     demoHref: "https://helix.cleancraft.dev",
     demoLabel: "Try interactive demo",
+    deployment: "Self-hosted · local or remote models",
+    featuredHover: "/images/projects/helix/03-project-rag.png",
+    workflowSteps: [
+      "Project documents",
+      "Ingest & index",
+      "Retrieval",
+      "Ollama or remote model",
+      "Cited answer",
+      "Notes · MCP documents",
+    ],
     caseStudy: {
       problem:
         "Teams needed a private intelligence workspace — chat, document Q&A, project context, and document generation — without depending only on public cloud AI apps.",
@@ -268,7 +298,7 @@ export const PROJECTS_CARD: PortfolioProject[] = [
         title: "Export chat",
         description:
           "Download any session conversation as PDF or Word when you need to share results.",
-        imageIndex: 0,
+        textOnly: true,
       },
       {
         title: "BYO LLM settings",
@@ -280,6 +310,15 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     sourceCodeHref: siteMetadata.github,
     demoHref: "https://sheetmind.cleancraft.dev",
     demoLabel: "Try interactive demo",
+    rowThumb: "/images/projects/sheetmind/03-evidence-answer.png",
+    workflowSteps: [
+      "CSV / TSV / Excel",
+      "Session",
+      "Plain-language question",
+      "SQL analysis",
+      "Answer + evidence rows",
+      "Export PDF / Word",
+    ],
     caseStudy: {
       problem:
         "Teams need answers from spreadsheets without writing SQL or formulas — and they need to trust how those answers were produced.",
@@ -352,6 +391,14 @@ export const PROJECTS_CARD: PortfolioProject[] = [
     sourceCodeHref: siteMetadata.github,
     demoHref: "https://mngment.cleancraft.dev",
     demoLabel: "Try interactive demo",
+    rowThumb: "/images/projects/mngment/04-school-dashboard.png",
+    workflowSteps: [
+      "Industry template",
+      "Provision tenant",
+      "Switch modules on",
+      "Tenant UI",
+      "Day-to-day operations",
+    ],
     caseStudy: {
       problem:
         "Every vertical wants its own management software — schools, clinics, cafés, gyms — but building separate apps for each industry does not scale.",
@@ -415,6 +462,14 @@ export const PROJECTS_CARD: PortfolioProject[] = [
       },
     ],
     sourceCodeHref: siteMetadata.github,
+    rowThumb: "/images/projects/mediaport/04-edit-trim.png",
+    workflowSteps: [
+      "Paste link",
+      "Preview & choose quality",
+      "Celery + yt-dlp",
+      "Signed temp file",
+      "ffmpeg trim · undo",
+    ],
     caseStudy: {
       problem:
         "Users needed a clean way to save social media from multiple platforms with clear quality control — plus light editing — without opaque desktop tools.",
