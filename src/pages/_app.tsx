@@ -7,9 +7,9 @@ import { ThemeProvider } from "next-themes";
 import { AnimatePresence } from "framer-motion";
 
 import MainLayout from "@/layout/main-layout";
-import CursorTrailCanvas from "@/components/cursor-trail-canvas";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 import "@/styles/globals.css";
+import "@/styles/site.css";
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -38,9 +38,13 @@ export default function App({ Component, pageProps }: AppProps) {
           },
         ]}
       />
-      <ThemeProvider attribute="class" defaultTheme="light">
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="dark"
+        enableSystem={false}
+        value={{ light: "light", dark: "dark" }}
+      >
         <MainLayout>
-          <CursorTrailCanvas className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />
           <AnimatePresence mode="wait" initial={false}>
             <Component key={router.pathname} {...pageProps} />
           </AnimatePresence>

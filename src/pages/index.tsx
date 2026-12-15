@@ -3,13 +3,14 @@ import { useEffect } from "react";
 
 import { NextSeo } from "next-seo";
 
-import LandingHero from "@/components/landing-hero";
-import HomeAbout from "@/components/home-about";
-import HomeServices from "@/components/home-services";
-import SkillsShowcase from "@/components/skills/skills-showcase";
-import HomeProjects from "@/components/home-projects";
-import HomeTestimonials from "@/components/home-testimonials";
-import { SKILLS_DATA } from "@/data/skills";
+import AboutSection from "@/components/home/about-section";
+import CapabilitiesSection from "@/components/home/capabilities-section";
+import ContactSection from "@/components/home/contact-section";
+import FactsSection from "@/components/home/facts-section";
+import HeroSection from "@/components/home/hero-section";
+import ProcessSection from "@/components/home/process-section";
+import ServicesSection from "@/components/home/services-section";
+import WorkSection from "@/components/home/work-section";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { scrollToSection } from "@/hooks/useActiveSection";
 
@@ -59,12 +60,14 @@ export default function Home() {
           />
         )}
       </Head>
-      <LandingHero />
-      <HomeAbout />
-      <HomeServices />
-      <SkillsShowcase skills={SKILLS_DATA} />
-      <HomeProjects />
-      <HomeTestimonials />
+      <HeroSection />
+      <FactsSection />
+      <ServicesSection />
+      <WorkSection />
+      <ProcessSection />
+      <CapabilitiesSection />
+      <AboutSection />
+      <ContactSection />
     </>
   );
 }

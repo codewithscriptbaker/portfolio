@@ -7,7 +7,7 @@ export const siteMetadata = {
   description:
     "CleanCraft builds production AI for offline translation, speech, document intelligence, and secure deployments.",
   language: "en-us",
-  theme: "light",
+  theme: "dark",
   siteName: "CleanCraft",
   siteUrl: "https://cleancraft.dev",
   siteRepo: "https://github.com/codewithscriptbaker",

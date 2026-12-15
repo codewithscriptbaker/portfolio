@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 
+/** Legacy /about → home about section. */
 export default function AboutRedirect() {
   const router = useRouter();
-
   useEffect(() => {
-    router.replace("/#about");
+    void router.replace("/#about");
   }, [router]);
-
   return null;
 }
