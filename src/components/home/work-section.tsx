@@ -158,12 +158,12 @@ export default function WorkSection() {
             <span className="idx">02</span> Selected work
           </p>
           <h2 id="work-title">
-            AI products for teams that{" "}
-            <span className="serif">can&apos;t send data</span> to the cloud.
+            AI products and web platforms,{" "}
+            <span className="serif">built for production.</span>
           </h2>
           <p>
-            Plus the platforms around them. Every project below has a live demo
-            or public source.
+            From private AI tools to multi-tenant SaaS. Every project below has
+            a live demo or public source.
           </p>
         </header>
 

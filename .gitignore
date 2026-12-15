@@ -60,7 +60,3 @@ next-env.d.ts
 *.log
 .turbo
 .cache
-
-# generated seo files
-public/sitemap.xml
-public/robots.txt

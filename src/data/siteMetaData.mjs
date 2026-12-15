@@ -3,9 +3,9 @@ export const siteMetadata = {
   author: "CleanCraft",
   headerTitle: "CleanCraft",
   companyName: "CleanCraft",
-  tagline: "Production AI systems for the real world",
+  tagline: "AI Development & Web App Development Studio",
   description:
-    "CleanCraft builds production AI for offline translation, speech, document intelligence, and secure deployments.",
+    "CleanCraft is an AI and web development studio building AI apps, LLM and AI model integrations, custom web apps and websites, from MVP to production.",
   language: "en-us",
   theme: "dark",
   siteName: "CleanCraft",
@@ -17,9 +17,10 @@ export const siteMetadata = {
   socialBanner: "/images/og.png",
   email: "contact@cleancraft.dev",
   github: "https://github.com/codewithscriptbaker",
-  twitter: "https://twitter.com/sawaizportfolio",
-  linkedin: "https://www.linkedin.com/in/muhammad-sawaiz-668976246",
-  resume: "/Muhammad_Sawaiz_Resume.pdf",
+  // Brand profiles only; leave empty to hide the link everywhere.
+  twitter: "",
+  twitterHandle: "",
+  linkedin: "",
   locale: "en-US",
   googleSiteVerification: "_YJlO90eSoye2AQOhbkRAzNbejzCGiTgAD4RNR3NtHc",
 };

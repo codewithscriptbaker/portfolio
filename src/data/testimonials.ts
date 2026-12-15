@@ -11,7 +11,7 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   // Example:
   // {
-  //   quote: "Sawaiz delivered a reliable offline AI pipeline under tight constraints.",
+  //   quote: "CleanCraft delivered a reliable offline AI pipeline under tight constraints.",
   //   name: "Client Name",
   //   role: "Product Lead, Company",
   // },

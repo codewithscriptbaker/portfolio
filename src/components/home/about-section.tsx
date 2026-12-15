@@ -11,22 +11,22 @@ export default function AboutSection() {
           </h2>
           <blockquote style={{ marginTop: "var(--sp-5)" }}>
             <p>
-              We partner with teams that need secure, deployable AI —{" "}
-              <em>not demos.</em>
+              We partner with teams that need AI and web products that actually
+              ship — <em>not demos.</em>
             </p>
           </blockquote>
         </div>
         <div className="about-copy reveal">
           <p>
-            CleanCraft is an AI engineering studio specializing in machine
-            learning, NLP, and generative AI. We design and ship end-to-end
-            pipelines with Django, FastAPI, Whisper, NLLB, and RAG for real
-            production use.
+            CleanCraft is an AI and web development studio. We build AI apps,
+            integrate LLMs and AI models into existing products, and develop
+            custom web apps and websites with Next.js, React, Django and
+            FastAPI.
           </p>
           <p>
-            Our niche is air-gapped and self-hosted AI: translation,
-            transcription, document intelligence, and structured reporting that
-            run reliably without depending on public cloud APIs.
+            Our specialty is AI that works in production, including private,
+            self-hosted and air-gapped deployments for teams whose data
+            can&apos;t leave their network.
           </p>
         </div>
         <div className="langs reveal">

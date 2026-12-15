@@ -5,13 +5,16 @@ import Link from "next/link";
 import { NextSeo } from "next-seo";
 
 import { PROJECTS_CARD, type PortfolioProject } from "@/data/projects";
+import { SERVICE_PAGES } from "@/data/service-pages";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
+import { ogImage } from "@/utility/og-image";
 import { findProjectBySlug, projectSlug } from "@/utility/project-slug";
 
 type Props = {
   project: PortfolioProject;
   index: number;
   next: { name: string; slug: string } | null;
+  services: { name: string; slug: string }[];
 };
 
 const CAT_LABEL: Record<string, string> = {
@@ -29,7 +32,61 @@ function demoHost(url?: string) {
   }
 }
 
-export default function CaseStudyPage({ project, index, next }: Props) {
+function caseStudyJsonLd(project: PortfolioProject, slug: string) {
+  const url = `${siteMetadata.siteUrl}/work/${slug}`;
+  const org = { "@id": `${siteMetadata.siteUrl}/#organization` };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: siteMetadata.siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: `${siteMetadata.siteUrl}/#work`,
+          },
+          { "@type": "ListItem", position: 3, name: project.name, item: url },
+        ],
+      },
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: `${project.name} case study`,
+        description: project.description,
+        image: project.imageUrl.map((src) => `${siteMetadata.siteUrl}${src}`),
+        url,
+        mainEntityOfPage: url,
+        author: {
+          "@type": "Organization",
+          name: siteMetadata.companyName,
+          ...org,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: siteMetadata.companyName,
+          logo: `${siteMetadata.siteUrl}${siteMetadata.siteLogo}`,
+          ...org,
+        },
+        keywords: project.tags.map((t) => t.label).join(", "),
+      },
+    ],
+  };
+}
+
+export default function CaseStudyPage({
+  project,
+  index,
+  next,
+  services,
+}: Props) {
   const slug = projectSlug(project.name);
   const catLabel = project.categories.map((c) => CAT_LABEL[c] ?? c).join(" · ");
   const cover = project.imageUrl[0];
@@ -38,25 +95,26 @@ export default function CaseStudyPage({ project, index, next }: Props) {
   return (
     <>
       <NextSeo
-        title={`${project.name} case study — ${siteMetadata.companyName}`}
+        title={project.seoTitle}
         description={project.description}
         canonical={`${siteMetadata.siteUrl}/work/${slug}`}
         openGraph={{
           url: `${siteMetadata.siteUrl}/work/${slug}`,
-          title: `${project.name} — ${siteMetadata.companyName}`,
+          title: project.seoTitle,
           description: project.pitch,
-          images: [
-            {
-              url: `${siteMetadata.siteUrl}${cover}`,
-              alt: project.imageAlt,
-            },
-          ],
+          images: [ogImage(project.pitch, `Case study · ${project.name}`)],
           siteName: siteMetadata.siteName,
           type: "article",
         }}
       />
       <Head>
         <meta name="theme-color" content="#0e0d0c" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(caseStudyJsonLd(project, slug)),
+          }}
+        />
       </Head>
 
       <div className="container">
@@ -153,6 +211,32 @@ export default function CaseStudyPage({ project, index, next }: Props) {
                   </ul>
                 </dd>
               </div>
+              <div>
+                <dt>Built for</dt>
+                <dd>
+                  <ul className="cs-audience" role="list">
+                    {project.audience.map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+              {services.length > 0 && (
+                <div>
+                  <dt>Related services</dt>
+                  <dd style={{ display: "grid", gap: ".35rem" }}>
+                    {services.map((s) => (
+                      <Link
+                        key={s.slug}
+                        className="link"
+                        href={`/services/${s.slug}`}
+                      >
+                        {s.name}
+                      </Link>
+                    ))}
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>Links</dt>
                 <dd style={{ display: "grid", gap: ".35rem" }}>
@@ -416,6 +500,9 @@ export const getStaticProps: GetStaticProps<Props> = async (ctx) => {
         nextProject.name === project.name
           ? null
           : { name: nextProject.name, slug: projectSlug(nextProject.name) },
+      services: SERVICE_PAGES.filter((s) =>
+        s.relatedProjects.includes(project.name),
+      ).map((s) => ({ name: s.name, slug: s.slug })),
     },
   };
 };

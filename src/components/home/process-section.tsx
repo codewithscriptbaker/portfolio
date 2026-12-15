@@ -1,27 +1,27 @@
 const STEPS = [
   {
-    no: "Scope",
-    title: "Map the data and the environment",
-    body: "Languages, document types, volumes, and where the system must run — cloud, on-prem, or fully air-gapped.",
-    out: "architecture note",
+    no: "Discover",
+    title: "Understand the goal and constraints",
+    body: "Users, data, integrations, timeline, and where it must run — cloud, on-prem, or fully air-gapped.",
+    out: "scope & architecture note",
   },
   {
     no: "Prototype",
-    title: "Prove it on representative data",
-    body: "A working slice so retrieval quality and model choices are measured before the full build.",
-    out: "evaluated prototype",
+    title: "Prove the idea early",
+    body: "A clickable design or working slice, so features and AI model choices are validated before the full build.",
+    out: "working prototype",
   },
   {
     no: "Build",
-    title: "Ship the product around the model",
-    body: "Python APIs, job queues with live progress and cancel, and an interface operators can actually use.",
+    title: "Ship the full product",
+    body: "Frontend, APIs, AI features, authentication and testing, built in short milestones you can review.",
     out: "tested application",
   },
   {
-    no: "Deploy",
-    title: "Run it where your data lives",
-    body: "Containerised deployment with local model serving, documentation, and handover to your team.",
-    out: "running system + docs",
+    no: "Launch",
+    title: "Deploy, monitor and support",
+    body: "Deployment to your cloud or servers, monitoring, documentation, and ongoing support or handover.",
+    out: "live system + docs",
   },
 ];
 
@@ -34,10 +34,10 @@ export default function ProcessSection() {
             <span className="idx">03</span> Process
           </p>
           <h2 id="process-title">
-            From constraint to <span className="serif">running system.</span>
+            From idea to <span className="serif">running product.</span>
           </h2>
           <p>
-            Deployable AI, not demos. Each stage ends with something you can
+            Real products, not demos. Each stage ends with something you can
             inspect.
           </p>
         </header>
