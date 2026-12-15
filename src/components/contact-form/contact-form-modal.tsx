@@ -13,11 +13,15 @@ import ContactMailToast, {
 export interface ContactFormModelProps {
   showModal: boolean;
   setShowModal: Dispatch<SetStateAction<boolean>>;
+  initialSubject?: string;
+  initialMessage?: string;
 }
 
 export default function ContactFormModal({
   showModal,
   setShowModal,
+  initialSubject,
+  initialMessage,
 }: ContactFormModelProps) {
   const [isSendingMail, setIsSendingMail] = useState(false);
   const [toastState, setToastState] = useState<MailSentToastState>({
@@ -34,6 +38,13 @@ export default function ContactFormModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
+      const payload = (await response.json().catch(() => null)) as {
+        message?: string | string[];
+      } | null;
+      const serverMessage = Array.isArray(payload?.message)
+        ? payload?.message[0]
+        : payload?.message;
+
       if (response.ok) {
         setToastState({
           type: "success",
@@ -48,7 +59,7 @@ export default function ContactFormModal({
           message:
             response.status === 429
               ? "Rate Limiter: Only 5 email per hour"
-              : "Oop! Unable to send email",
+              : serverMessage || "Oop! Unable to send email",
         });
       }
     } catch {
@@ -105,6 +116,10 @@ export default function ContactFormModal({
                 <ContactForm
                   isSubmitting={isSendingMail}
                   handleSubmit={handleSubmit}
+                  initialValues={{
+                    subject: initialSubject ?? "",
+                    message: initialMessage ?? "",
+                  }}
                 />
               </Dialog.Panel>
             </Transition.Child>

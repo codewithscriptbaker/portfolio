@@ -14,7 +14,7 @@ BT
 /F1 12 Tf
 (AI Engineer | Machine Learning & NLP) Tj
 0 -36 Td
-(Email: scriptrunner@gmail.com) Tj
+(Email: contact@cleancraft.dev) Tj
 0 -18 Td
 (LinkedIn: linkedin.com/in/muhammad-sawaiz-668976246) Tj
 0 -18 Td

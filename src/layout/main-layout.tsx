@@ -1,10 +1,7 @@
 import { ReactNode } from "react";
 
-import Navbar from "@/layout/navbar";
-import Footer from "@/layout/footer";
-import ScrollToTop from "@/components/utility/scroll-to-top";
-import { routes } from "@/data/navigationRoutes";
-import { classNames } from "@/utility/classNames";
+import SiteFooter from "@/components/site/site-footer";
+import SiteHeader from "@/components/site/site-header";
 
 export interface MainLayoutProps {
   children: ReactNode;
@@ -12,15 +9,10 @@ export interface MainLayoutProps {
 
 export default function MainLayout(props: MainLayoutProps) {
   return (
-    <>
-      <div className={classNames("min-h-screen font-sans")}>
-        <Navbar routes={routes} />
-        <main className="relative z-0 overflow-x-hidden bg-background pt-[4.5rem] sm:pt-[5rem]">
-          {props.children}
-        </main>
-      </div>
-      <Footer />
-      <ScrollToTop />
-    </>
+    <div id="top">
+      <SiteHeader />
+      <main id="main">{props.children}</main>
+      <SiteFooter />
+    </div>
   );
 }

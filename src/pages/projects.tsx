@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 
+/** Legacy /projects → home work section. */
 export default function ProjectsRedirect() {
   const router = useRouter();
-
   useEffect(() => {
-    router.replace("/#work");
+    void router.replace("/#work");
   }, [router]);
-
   return null;
 }
