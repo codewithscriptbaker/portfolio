@@ -5,7 +5,6 @@ import {
   PROJECTS_CARD,
   type PortfolioProject,
 } from "@/data/projects";
-import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { projectSlug } from "@/utility/project-slug";
 
 function demoHost(url?: string) {
@@ -124,15 +123,6 @@ function FeaturedProject({
               <span className="visually-hidden">(opens in new tab)</span>
             </a>
           )}
-          <a
-            className="link"
-            href={project.sourceCodeHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Source <span aria-hidden="true">↗</span>
-            <span className="visually-hidden">(opens in new tab)</span>
-          </a>
         </div>
       </div>
     </article>
@@ -162,8 +152,8 @@ export default function WorkSection() {
             <span className="serif">built for production.</span>
           </h2>
           <p>
-            From private AI tools to multi-tenant SaaS. Every project below has
-            a live demo or public source.
+            From private AI tools to multi-tenant SaaS. Open a case study for
+            the problem, approach, and result.
           </p>
         </header>
 
@@ -234,19 +224,6 @@ export default function WorkSection() {
               );
             })}
           </ol>
-        </div>
-
-        <div className="work-foot">
-          <p>More engineering work is public on GitHub.</p>
-          <a
-            className="link"
-            href={`${siteMetadata.github}?tab=repositories`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Browse repositories <span aria-hidden="true">↗</span>
-            <span className="visually-hidden">(opens in new tab)</span>
-          </a>
         </div>
       </div>
     </section>
