@@ -1219,17 +1219,6 @@ html.light .theme-btn .i-moon {
   z-index: 1;
 }
 
-.work-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--sp-4);
-  margin-top: var(--sp-7);
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-}
-
 /* 6e. PROCESS ============================================================== */
 .process-steps {
   display: grid;
